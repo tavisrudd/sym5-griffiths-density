@@ -1,0 +1,499 @@
+{
+  "cor:loc23": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "corollary",
+    "statement_sha256": "8e0a49c03a5410e7cc1bc600e92f3a59cb686e044797fe260e052568204e8aa7",
+    "uses": [
+      "thm:cert23",
+      "lem:return",
+      "lem:transport"
+    ]
+  },
+  "lem:aj": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "hodge"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "5df1c823fd72b2b76625e7684a425869e9bee35dd1fc4d5d22b9d54abc6882a5",
+    "uses": []
+  },
+  "lem:amplification": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "clifford"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "d85a11e732af83e6c3ae0d43e30a7f683b219462b1b5aec9bcb764b11185f1cc",
+    "uses": []
+  },
+  "lem:base-change": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "644eaa527336a815ad9919b4689175fa74d2876d1ee961232456396c215e6cec",
+    "uses": []
+  },
+  "lem:cert-cohomology": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "fano-albanese",
+      "fano-h2",
+      "selmer-edge"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "4ab0f9f580a64ee6dc29c277210e3f462e2c5660d7d8a9ec17c4d354f69c9795",
+    "uses": [
+      "lem:cert-edge",
+      "lem:cert-degree",
+      "prop:cert-computation"
+    ]
+  },
+  "lem:cert-degree": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "fano-albanese",
+      "selmer-edge"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "68d09c8b791122fc5154b0ba18a8a52e4b6dfe54c335690f55a2695323600afc",
+    "uses": []
+  },
+  "lem:cert-diagonal": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "87b9a9f6edef24ae25c752fd38f5d37643079c9ac11052db420ad226c3dfa5c1",
+    "uses": [
+      "lem:cert-cohomology"
+    ]
+  },
+  "lem:cert-edge": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "census23",
+      "certificate23"
+    ],
+    "imports": [
+      "fano",
+      "neron",
+      "selmer-edge"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "158e55d589406bc303b243e858dc96c659dc19625da9b1995c0712b3c625d57c",
+    "uses": [
+      "lem:cert-degree"
+    ]
+  },
+  "lem:cert-fixed": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "cycle-pullback"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "32195452134f03d2b2c206161aff1b6403797e4948bffcb197d9f09104b54049",
+    "uses": [
+      "lem:cert-diagonal",
+      "lem:cert-cohomology"
+    ]
+  },
+  "lem:cert-value": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "cycleclass"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "d5f7d6939628e28a091a3a918abb2f96007d160d2de0483d412c2cceef0c9725",
+    "uses": [
+      "lem:cert-edge",
+      "lem:cert-cohomology"
+    ]
+  },
+  "lem:frobenius-criterion": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "774ffcdeced1b7fb1361083267463f681eddd36e6f578e946a7cf49ae72394ea",
+    "uses": [
+      "cor:loc23"
+    ]
+  },
+  "lem:integral-amplification": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "a7bbab038b1e9282ef22ae943912990c4e7edc208c9c9aaa7108b3620065ef32",
+    "uses": [
+      "lem:torsion"
+    ]
+  },
+  "lem:local-h1": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "local",
+      "nos"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "17e15fdd776fa734bc28da93c51d619bdac11e4f7e8e12a7b957ccc4b5fd1c35",
+    "uses": []
+  },
+  "lem:local-tower": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "identities"
+    ],
+    "imports": [
+      "nos"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "b6088744592f2b7463e69f783c534da1128058380886ebf67b19d719b44cb828",
+    "uses": [
+      "lem:moduli"
+    ]
+  },
+  "lem:moduli": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "identities"
+    ],
+    "imports": [
+      "moduli"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "df1dd69eb6995bfa799b9a88ad622275087280149bcb8add1a6a07acdcd1abcb",
+    "uses": []
+  },
+  "lem:regular": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "serre-open"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "83dc7c4a3654bb8756c6c2fa49d99c65e0cc6e51b24c0cd8333541b08e2ef11e",
+    "uses": [
+      "prop:tower-at-p"
+    ]
+  },
+  "lem:return": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "fano",
+      "neron",
+      "selmer-geometry"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "082b8f48bca7da714f612f68ef5efc9ab4e64a9f826f5e57eaab1580fbf185ff",
+    "uses": [
+      "prop:specialization",
+      "lem:transport",
+      "lem:local-h1"
+    ]
+  },
+  "lem:separation": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "nos"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "788b3f56e722788c6d6dfdcbdf9481dd0d7eb085e3edb2964ba1f1e6c66c9268",
+    "uses": [
+      "lem:regular",
+      "prop:tower-at-p"
+    ]
+  },
+  "lem:sieve": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "299a4b48a6ecf2411f17b3f78074e652846113cd27ea820af63cafc3fefae86d",
+    "uses": []
+  },
+  "lem:sign": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "seesaw"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "7d72c5ef5342cd75974832105dfacb9cd09e48f8552956b75f69be63baa959eb",
+    "uses": []
+  },
+  "lem:spread": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "fano"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "c7634f44242957259d2d1b27d0b869b2f50a1d3d14c33f476be3a074f00513e5",
+    "uses": [
+      "lem:return",
+      "thm:cert23"
+    ]
+  },
+  "lem:torsion": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "17b58dab47395a77aa8863fe56396d631509d9aafc64836f401841429d9de040",
+    "uses": []
+  },
+  "lem:transport": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "cycleclass"
+    ],
+    "kind": "lemma",
+    "statement_sha256": "b16b7e4b525a920b4a18c31935853a4b01cfcac6488d428bf92fb642fd70cab3",
+    "uses": []
+  },
+  "prop:653": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "sibling"
+    ],
+    "imports": [],
+    "kind": "proposition",
+    "statement_sha256": "842920d978dbb722d2857853ae274414a757a2136f2ccdf95c37b5dde1d62e95",
+    "uses": [
+      "prop:sibling-sign",
+      "prop:tower-at-p"
+    ]
+  },
+  "prop:cert-computation": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "census23",
+      "certificate23",
+      "detector23"
+    ],
+    "imports": [],
+    "kind": "proposition",
+    "statement_sha256": "4fd08571cab16cc88446b87e7317d50a193cece2bc5a66aa9ee6720ca2e5d4c2",
+    "uses": []
+  },
+  "prop:certificate-23": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "census23",
+      "sibling"
+    ],
+    "imports": [],
+    "kind": "proposition",
+    "statement_sha256": "86814b193f5e0f142ec1a3a361e48eca233b06768b4a49189ab26ce22a1e36ab",
+    "uses": [
+      "thm:cert23",
+      "prop:tower-at-p",
+      "prop:sibling-sign"
+    ]
+  },
+  "prop:chebotarev": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "census23",
+      "sibling"
+    ],
+    "imports": [
+      "chebotarev",
+      "nos"
+    ],
+    "kind": "proposition",
+    "statement_sha256": "1a44aa8b5a47f1a1142c986bdadc764aedca1c9e22c677ab5596ab29e41996d5",
+    "uses": [
+      "lem:frobenius-criterion",
+      "lem:spread",
+      "lem:local-tower",
+      "prop:tower-at-p",
+      "prop:sibling-sign",
+      "lem:return",
+      "lem:transport",
+      "prop:certificate-23"
+    ]
+  },
+  "prop:sibling-sign": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "identities",
+      "sibling"
+    ],
+    "imports": [
+      "moduli",
+      "nos"
+    ],
+    "kind": "proposition",
+    "statement_sha256": "ecb3eecb31a0a85615460e41cc7bd3ddc88c966dd472b12c36d53d8f568fbbc7",
+    "uses": [
+      "lem:moduli"
+    ]
+  },
+  "prop:specialization": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "specialization"
+    ],
+    "kind": "proposition",
+    "statement_sha256": "8d2accf5470becf6066307f6b04dd0b29f581eef09e2838c47b614ae65409a1e",
+    "uses": []
+  },
+  "prop:tower-at-p": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "proposition",
+    "statement_sha256": "2cf30479862aa529eee539cd8419d2c686bcdb073e3f0be7467328ff857b3d97",
+    "uses": [
+      "lem:local-tower",
+      "lem:moduli"
+    ]
+  },
+  "thm:cert23": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "census23",
+      "certificate23"
+    ],
+    "imports": [],
+    "kind": "theorem",
+    "statement_sha256": "6acca18f385ab6f1c4e5828312451ee722242c94f2cbb0a2e90f23b0ad376629",
+    "uses": [
+      "prop:cert-computation",
+      "lem:cert-value",
+      "lem:cert-fixed",
+      "lem:cert-edge"
+    ]
+  },
+  "thm:certificate": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "theorem",
+    "statement_sha256": "e26ca32657997b0e1f3fbf8c55c4c84eae5fa211d302db08ac9a799048dc238b",
+    "uses": [
+      "lem:return",
+      "prop:tower-at-p",
+      "lem:regular",
+      "lem:sign",
+      "lem:separation",
+      "lem:amplification",
+      "lem:integral-amplification",
+      "lem:transport",
+      "lem:local-h1",
+      "lem:aj",
+      "lem:base-change"
+    ]
+  },
+  "thm:density-one": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "chebotarev",
+      "cm-list"
+    ],
+    "kind": "theorem",
+    "statement_sha256": "985d3ab4a2a738b1b66d9d5d3feca30847977d94781515041e88ee86b08294f5",
+    "uses": [
+      "prop:chebotarev",
+      "thm:per-prime",
+      "lem:sieve"
+    ]
+  },
+  "thm:explicit": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "census23"
+    ],
+    "imports": [
+      "cm-list"
+    ],
+    "kind": "theorem",
+    "statement_sha256": "0a348b3192a3c001cc863dc67e2f0a19d472adb682423827c454521da21b639f",
+    "uses": [
+      "thm:family",
+      "lem:moduli",
+      "lem:sieve"
+    ]
+  },
+  "thm:family": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "census23"
+    ],
+    "imports": [
+      "cm-list"
+    ],
+    "kind": "theorem",
+    "statement_sha256": "02fe785f4ef96acbb332a8af129132d9f6d4e753d02638dd40e9c988021383f2",
+    "uses": [
+      "prop:certificate-23",
+      "thm:certificate"
+    ]
+  },
+  "thm:per-prime": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "theorem",
+    "statement_sha256": "82746a519c9687136d274d5a6b199e3b69e35fbb1fe9f9f9cd376228cfd82d50",
+    "uses": [
+      "prop:chebotarev",
+      "thm:certificate",
+      "lem:local-tower"
+    ]
+  }
+}

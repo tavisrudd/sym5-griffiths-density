@@ -1,0 +1,169 @@
+# Exact Arithmetic Verification
+
+From the paper root, run:
+
+```sh
+bash verification/replay.sh
+```
+
+The script works from any directory. It needs Bash and Python 3.9 or later,
+uses only the Python standard library, and needs no network access or external
+checkout. It checks the SHA-256 identities in `arithmetic/SHA256SUMS` and
+`detector-23/SHA256SUMS`, then regenerates the three arithmetic outputs and
+compares them byte for byte. All arithmetic is exact; the replay takes about
+fifteen seconds. The programs of `detector-23/` run only with `--detector`
+(see below).
+
+## Certificates and Scope
+
+`arithmetic/density23.py --check` regenerates `density23.json` in memory and
+compares it with the tracked file. It establishes:
+
+- the census of all 529 short Weierstrass pairs over the field of 23 elements
+  (Euler's criterion): 506 nonsingular, 33 of trace +3 and 33 of trace −3,
+  with j-invariants exactly 12, 15, 21 (11 pairs per value and sign), and
+  trace ±3 for every nonsingular pair with j in {12, 15, 21};
+- point counts 21 for 176c2 and 176c1 modulo 23, j(176c2) ≡ 12, w ≡ 9;
+- the root-model traces 3, 3, −3 at t = 9, 1, 13 and −3, −3, 3 at 16, 3, 12;
+- for t = 9, 1, 13, all roots of the quartic Q_{J_3(t)} in the field of 529
+  elements (all 529 elements tested): Fricke point, the unique rational forward
+  root (chain 9 → 1 → 13 → 9), and the sibling pairs 1 ± 7i, 9 ± 6i, 3 ± 7i
+  with root-model counts 567, 493, 493;
+- the Hensel data: roots {9, 16}, {1, 3}, {13, 12} of (X+27)(X+3)³ − jX for
+  j = 12, 21, 15 and derivatives 18, 7, 2 at 9, 1, 13;
+- the marking scalars at s = ±3; that −11 is a square modulo 23 and
+  23 ≡ 11 (mod 12); that none of the thirteen rational CM j-invariants is
+  congruent to 12, 15 or 21 modulo 23;
+- the identities disc Q_J = −3³⁹J²(J−1728)², disc((X+27)(X+3)³ − JX) =
+  −27J²(J−1728)², 4A³+27B² = −2⁸3¹²(t−5)⁶t(t+27)² for the root model, the
+  Fricke identity J₁(729/t) = J₃(t), and the model identities of κ_w and
+  κ₀, each checked at more points than its degree;
+- the density 66·23⁸/(23¹⁰ − 1), printed as an unreduced fraction and to ten
+  decimal places.
+
+`arithmetic/independent.py` shares no code with the first program: it counts
+points by tabulating square roots and builds the field of 529 elements as
+F₂₃[r]/(r² − 5). Its output must equal `independent.out`; it reproduces the
+census counts, the chain and the sibling counts, and #176c2(F₂₃) = 21.
+
+`arithmetic/sibling.py --check` regenerates `sibling.json` and compares it
+with the tracked file. It establishes:
+
+- the identities behind the Proposition on the sibling sign: Q_J(−243) =
+  3¹⁵J, Q_J(5) = −5³(J − J₁(5)), Q_J(r)Q_J(r′) = −3²⁷(J − 1728)² for the roots
+  r, r′ = 243 ± 162√3 of X² − 486X − 19683, J₁(x) − 1728 =
+  (x² − 486x − 19683)²/x³, J₁(5) = 2¹⁴31³/5³, and that δ(x) is the ratio B/A
+  of the model E_x;
+- the closed form a_{p²}(R_s) = (5J(J − J₁(5))/p)(δ(x₁)δ(x₂)/p)(a² − 2p) and the
+  sign identity, against direct point counts of R_s over the field of p²
+  elements, for every prime 11 ≤ p ≤ 199 and every J ∉ {0, 1728, J₁(5)} for
+  which Q_J has exactly two roots in the prime field: 1019 cases at 42
+  primes, all in agreement;
+- at 23, the factors of the sibling sign along the cycle 9, 1, 13 and
+  h(−83) = 3;
+- at 653, a₆₅₃(176c2) = 3, the residues 468 of w and 642 of −11, their cycles
+  of period 20 with predecessors 204 and 590, sibling counts 427707 (the count
+  of the target) against the twisted count 425113, so the sibling condition
+  fails for both, and h(−2603) = 20;
+- that the cubic Q_J/(X − w), J = J₁(w), has no root modulo 19.
+
+The sibling counts at 23 agree with those of the other two programs.
+Searched domain and stop condition of the closed-form check: all primes
+11 ≤ p ≤ 199 and all J in each prime field; nothing is claimed beyond it
+computationally, since the closed form is proved in the manuscript.
+
+The trust boundary is Python integer and rational arithmetic, these public
+programs, and the manuscript's deductions from their finite outputs. No Lean
+proof or numerical approximation is claimed.
+
+## The Certificate at 23
+
+The manuscript proves the certificate at 23 in its appendix "The certificate
+at 23": the residue 9 is a good residue, and the class of the reduced cycle
+is nonzero modulo 7. The finite statements of that proof are checked by the
+programs below. The value Λ₂₃(cl B) = (0,6) of the cited Selmer paper, with
+its calibration, is computed by that paper's own verification package
+(SageMath); it is reproduced below as a corroboration and not used.
+
+**Recomputation of Λ₂₃(cl B) (corroboration).** `detector-23/` recomputes the
+value Λ₂₃(cl B) = (0,6) from the published formulas of the Selmer paper and
+the tower paper, sharing no code with either package. It enumerates every
+fixed line of hF on the reduced Fano surfaces at the markings s = ±3 (source
+w) and s = ±9 (source z) over the F₂₃-form of the twist, by a search over all
+points of P⁴(F₂₃) and their tangent directions; completeness is the agreement
+of each count with the Lefschetz number 375, 555, 588, 530, 530 for the five
+classes (20 of 20 cases), with smoothness certified by a Gröbner basis. It
+then evaluates the edge maps, the class sums, Theorem 3.2(3) of the Selmer
+paper over F₇ (from the formula and through the printed detector vector), and
+the transport to E. The raw rows (3,3,5,5,6) and (0,3,2,2,6), the value 4 at
+both markings, Λ₂₃(cl B) = (0,6), the fixed-line counts and the full
+discrete logarithms of all class sums equal the published ones. Negative and
+invariance controls (degenerate stars, the [−1] sign flip, changes of class
+representative, line basis, Weierstrass model and generator, triangle routes,
+and Λ₂₃(cl A) = 0 at the z-markings) all give their predicted values. Shared
+with the Selmer paper are the formulas, the label order and basis, and the
+identity B = (κ^{×5})_* X_w. This checks the finite computation, not
+Theorem 3.2 itself, Lemma 3.4, or the specialization of the edge maps.
+`detector-23/README.md` records the search domain, controls and conventions.
+
+**Finite checks of the appendix "The certificate at 23".** The appendix
+proves that the residue 9 is a good residue at 23 and that the class of the
+reduced cycle is nonzero modulo 7, without the detector theorem of the Selmer
+paper. Its Proposition on the finite computation rests on `detector-23/`:
+`smoothness.py` (smoothness of the two cubics at s = ±3), `run.py` (the
+fixed lines and their sums) and `certificate.py`, which prints
+`certificate.json`: the cubic Φ_s with its discriminant and constant term;
+the number of F₂₃-lines in the incidence open (328 and 312 of 375); rank 45
+of I₀, dim L = 3, rank 2 of the forms m_{g,i} and membership of D in their
+span; for every fixed line and edge map the route by which the value was
+obtained (the recipe at the first choice of g in all but 370 and 412 of
+12,890 cases, a triangle f_{ij} + f_{j5} in those), the reasons the recipe
+was undefined, and the agreement of all defined direct routes (39,921 and
+39,924 comparisons, no mismatch); consistency of the 300 equations
+m_{g,i}(ℓ) = b_{g,i}; and N₃ = N₋₃ = 5. The appendix deduces the
+nonvanishing from N_s ≠ 0; the programs certify the numbers, not that
+deduction.
+
+The default replay only checks `detector-23/SHA256SUMS`. The full replay
+regenerates all five outputs and compares them byte for byte; it needs the
+`detector` shell of the paper flake (Python 3 with NumPy and SymPy), takes
+about six minutes on one core and under 1 GiB of memory:
+
+```sh
+make detector-check
+# equivalently:
+nix develop "path:$PWD#detector" -c bash verification/replay.sh --detector
+```
+
+## Manuscript and Claim Checks
+
+`make check` runs the arithmetic replay and `verification/check-claims.py` in
+the pinned Nix environment. `make manuscript` rebuilds the PDF with a fixed
+source epoch; `make release-check` also requires byte equality with a clean
+build.
+
+Artifact byte counts (the checksum manifest supplies SHA-256 identities):
+
+| Artifact | Bytes |
+|---|---:|
+| `density23.json` | 3672 |
+| `density23.py` | 11593 |
+| `independent.out` | 249 |
+| `independent.py` | 3310 |
+| `sibling.json` | 8011 |
+| `sibling.py` | 11638 |
+| `detector-23/a5.py` | 1678 |
+| `detector-23/certificate.json` | 5579 |
+| `detector-23/certificate.py` | 7524 |
+| `detector-23/compare.py` | 4308 |
+| `detector-23/comparison.json` | 5074 |
+| `detector-23/detector_la.py` | 11561 |
+| `detector-23/geometry.py` | 19303 |
+| `detector-23/gf.py` | 6779 |
+| `detector-23/identities.json` | 570 |
+| `detector-23/identities.py` | 2883 |
+| `detector-23/replay.sh` | 1307 |
+| `detector-23/results.json` | 13422 |
+| `detector-23/run.py` | 16744 |
+| `detector-23/smoothness.json` | 279 |
+| `detector-23/smoothness.py` | 1484 |
