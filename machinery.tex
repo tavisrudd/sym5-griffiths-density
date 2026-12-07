@@ -10,21 +10,22 @@ Section~\ref{sec:cycles}.
 \begin{lemma}\label{lem:torsion}\coverage{absent}
 Let \(L\) be a number field over which \(R\) is defined. Then
 \(H^0(L,V_R)=0\), and the kernel \(\mathcal K_L\) of
-\(H^1(L,T_R)\to H^1(L,V_R)\) is isomorphic to \(H^0(L,V_R/T_R)\). It is a
-\(7\)-primary torsion group with
-\(\dim_{\F_7}\mathcal K_L[7]\le6\).
+\(H^1(L,T_R)\to H^1(L,V_R)\) is isomorphic to \(H^0(L,V_R/T_R)\). It is an
+\(\ell\)-primary torsion group with
+\(\dim_{\F_\ell}\mathcal K_L[\ell]\le6\).
 \end{lemma}
 \begin{proof}
-At a prime of \(L\) of good reduction not over \(7\), the decomposition
+At a prime of \(L\) of good reduction not over \(\ell\), the decomposition
 group already has no invariants on \(V_R\) (Lemma~\ref{lem:local-h1}), so
 \(H^0(L,V_R)=0\). The cohomology sequence of
 \(0\to T_R\to V_R\to V_R/T_R\to0\) then identifies \(\mathcal K_L\) with
-\(H^0(L,V_R/T_R)\subset V_R/T_R\simeq(\Q_7/\Z_7)^6\), whose \(7\)-torsion
-lies in \((V_R/T_R)[7]\simeq\F_7^6\).
+\(H^0(L,V_R/T_R)\subset V_R/T_R\simeq(\Q_\ell/\Z_\ell)^6\), whose \(\ell\)-torsion
+lies in \((V_R/T_R)[\ell]\simeq\F_\ell^6\).
 \end{proof}
 
-The bound is uniform in \(L\). It replaces any control of the image of
-Galois on \(R[7]\).
+The bound is uniform in \(L\) and depends on \(\ell\) only through the
+rank six of \(\Sym^5\). It replaces any control of the image of Galois on
+\(R[\ell]\).
 
 \begin{lemma}\label{lem:integral-amplification}\coverage{absent}\uses{lem:torsion}
 Let \(L/K\) be a finite Galois extension of number fields with \(R\)
@@ -37,13 +38,14 @@ distinct characters \(\chi_1,\ldots,\chi_r:N\to\{\pm1\}\) with
 \end{lemma}
 \begin{proof}
 Suppose \(\zeta\in\mathcal K_L\). The group \(\mathcal K_L\) is \(G\)-stable
-and \(7\)-primary, so there is \(e\ge0\) with \(7^e\zeta\ne0\) and
-\(7^{e+1}\zeta=0\); as each \(g_i\) is an automorphism, the same \(e\) works
-for every \(g_i\zeta\). The classes \(7^eg_i\zeta\) are nonzero elements of
-\(\mathcal K_L[7]\) on which \(N\) acts by the characters \(\chi_i\),
-which remain pairwise distinct with values in \(\F_7^\times\). Eigenvectors
+and \(\ell\)-primary, so there is \(e\ge0\) with \(\ell^e\zeta\ne0\) and
+\(\ell^{e+1}\zeta=0\); as each \(g_i\) is an automorphism, the same \(e\) works
+for every \(g_i\zeta\). The classes \(\ell^eg_i\zeta\) are nonzero elements of
+\(\mathcal K_L[\ell]\) on which \(N\) acts by the characters \(\chi_i\),
+which remain pairwise distinct with values in \(\F_\ell^\times\), as
+\(\ell\) is odd. Eigenvectors
 for distinct characters are linearly independent, so
-\(r\le\dim\mathcal K_L[7]\le6\) by Lemma~\ref{lem:torsion}, a
+\(r\le\dim\mathcal K_L[\ell]\le6\) by Lemma~\ref{lem:torsion}, a
 contradiction.
 \end{proof}
 
@@ -184,8 +186,8 @@ has coordinate \(729/t\) by the previous paragraph; the other three roots
 of \(Q_{J_3(t)}\) are the roots of \(g_t\).
 \end{proof}
 
-In the rest of this section \(p\) is a prime with \(p\ge5\), \(p\ne7\)
-and \(p\equiv2\pmod3\). An integer \(a\) satisfies condition~\((\mathrm
+In the rest of this section \(p\) is a prime with \(p\ge5\) and
+\(p\equiv2\pmod3\). An integer \(a\) satisfies condition~\((\mathrm
 T)\) if
 \[
  (\mathrm T)\qquad 3\mid a,\quad a\ne0,\quad\text{and no elliptic curve over
@@ -197,6 +199,44 @@ the point \((0,0)\) of order two and hence even trace, and it holds if
 character values at \(x\) and \(-x\) are opposite. A quadratic twist of a
 curve with \(j=1728\) again has \(j=1728\), so \((\mathrm T)\) holds for
 \(a\) if and only if it holds for \(-a\).
+
+Condition~\((\mathrm T)\) does not involve the coefficient prime. When the
+trace is known only through congruences, for instance from a Frobenius
+class in a field cut out by \(R[\ell]\) and by other division fields, its
+clause on \(j=1728\) follows from the action of Frobenius on the
+\(\ell\)-torsion and a congruence on \(\ell\); the conditions \(3\mid a\) and
+\(a\ne0\) still have to come from elsewhere.
+
+\begin{lemma}\label{lem:T-at-ell}\coverage{absent}
+Let \(\ell\equiv3\pmod4\) be a prime, \(p\ge5\) a prime other than \(\ell\),
+and \(\mathcal C\) an elliptic curve over \(\F_p\) on whose \(\ell\)-torsion
+Frobenius has two distinct eigenvalues in \(\F_\ell\). If its trace \(a\) is
+nonzero, no elliptic curve over \(\F_p\) with trace \(a\) has
+\(j\)-invariant \(1728\); so \(a\) satisfies \((\mathrm T)\) as soon as
+\(3\mid a\) and \(a\ne0\).
+\end{lemma}
+\begin{proof}
+Frobenius acts on \(\mathcal C[\ell]\) with characteristic polynomial
+\(X^2-aX+p\bmod\ell\), whose roots \(\alpha\ne\beta\) lie in \(\F_\ell\), so
+\(a^2-4p\equiv(\alpha-\beta)^2\) is a nonzero square modulo \(\ell\). Let
+\(\mathcal D\) be an elliptic curve over \(\F_p\) with \(j(\mathcal D)=1728\)
+and trace \(a\ne0\). By the remark above \(p\equiv1\pmod4\), so \(\F_p\)
+contains a square root \(i\) of \(-1\), and the automorphism
+\((x,y)\mapsto(-x,iy)\) of a model \(y^2=x^3+bx\) is defined over \(\F_p\);
+it commutes with the Frobenius endomorphism \(\pi\), and its square is
+\([-1]\). As \(0<|a|<2\sqrt p<p\), the curve \(\mathcal D\) is ordinary, so
+its endomorphism ring is an order in an imaginary quadratic field; it
+contains \(\Z[i]\), so it is \(\Z[i]\), and \(\pi=x+yi\) with
+\(x,y\in\Z\). The dual of \(\pi\) is its complex conjugate, so \(a=2x\),
+\(p=x^2+y^2\) and \(a^2-4p=-4y^2\). As \(-1\) is not a square modulo
+\(\ell\), \(-4y^2\) is zero or a non-square modulo \(\ell\), a contradiction.
+\end{proof}
+
+The two certificates exhibited in Section~\ref{sec:twenty-three} satisfy
+\((\mathrm T)\) by the two criteria above. The lemma is used, with
+\(\ell=7\), which satisfies its congruence, in
+Proposition~\ref{prop:propagation}, where the trace at a propagated prime
+is known only through Frobenius classes.
 
 \begin{lemma}\label{lem:local-tower}\coverage{absent}\uses{lem:moduli}\imports{nos}\evidence{identities}
 Let \(\mathcal C\) be an elliptic curve over \(\Q_p\) with good reduction
@@ -335,8 +375,7 @@ elliptic curve \(\mathcal C\) over \(\F_q\) write
 \(\bigl(\frac{\cdot}{p}\bigr)\) for the Legendre symbol.
 
 \begin{proposition}\label{prop:sibling-sign}\coverage{absent}\uses{lem:moduli}\imports{moduli,nos}\evidence{identities,sibling}
-Let \(p\ge7\) be a prime, not necessarily satisfying the standing
-hypotheses \(p\ne7\) and \(p\equiv2\pmod3\), and \(\mathcal C\) an elliptic curve over
+Let \(p\ge7\) be a prime and \(\mathcal C\) an elliptic curve over
 \(\F_p\) with trace \(a\) and \(J=j(\mathcal C)\notin\{0,1728,J_1(5)\}\).
 Suppose that \(Q_J\) has exactly two roots \(x_1,x_2\) in \(\F_p\), and
 let \(s\) be one of its two other roots. Then \(R_{x_1}\), \(R_{x_2}\) and
@@ -392,7 +431,7 @@ of \(K(\sqrt{\delta_{\mathcal C}\delta(\tilde y)})/K\). The induced
 isomorphism \(R_{\tilde y}\to\widetilde{\mathcal C}/C\) has the same
 character. Both curves have good reduction, the first because \(R_y\) is
 nonsingular and the second because it is isogenous to
-\(\widetilde{\mathcal C}\); for a prime \(\ell\ne p\) their \(\ell\)-adic
+\(\widetilde{\mathcal C}\); as \(p\ne3\), their \(3\)-adic
 representations are unramified~\cite[Theorem~1]{SerreTate} and differ by
 \(\chi\), which is therefore unramified. With \(\F_q\) the residue field
 of \(K\),
@@ -417,6 +456,13 @@ equals the Legendre symbol of the norm, so
 by the product formula.
 \end{proof}
 
+The proposition does not assume \(p\equiv2\pmod3\), but its hypothesis
+forces it. Through a lift as in the proof and Lemma~\ref{lem:moduli}, the
+roots of \(Q_J\) in \(\F_p\) correspond to the subgroups of order three of
+\(\mathcal C\) fixed by Frobenius; exactly two are fixed only if Frobenius
+acts on \(\mathcal C[3]\) with the eigenvalues \(1\) and \(-1\), and then
+\(p\equiv1\cdot(-1)\pmod3\).
+
 Condition~(5) of Definition~\ref{def:certificate} below asks that the
 siblings of the step \(\bar u\to\bar w\) carry the quadratic twist of the
 count of the target. When \(p\ge7\) and \(J_1(\bar w)\ne J_1(5)\), by the
@@ -430,7 +476,7 @@ their \(2\)-isogeny tower by a Legendre symbol at an auxiliary
 prime~\cite[Lemmas~13.4 and~13.5]{ShnidmanSweeting}.
 Appendix~\ref{app:evidence} checks~\eqref{eq:sibling-closed} against
 direct point counts over \(\F_{p^2}\) in every case with
-\(11\le p\le199\).
+\(7\le p\le199\).
 
 \subsection{Global towers, regular action and separation}\label{subsec:global}
 
@@ -515,14 +561,16 @@ outside \(\F_p\) satisfy
  \#R_{\bar s}(\F_{p^2})=p^2+1+(a^2-2p).
 \end{equation}
 Then there is \(\eta\in N\) with \(\varepsilon_m(\eta)=1\) and
-\(\varepsilon_m^\sigma(\eta)=-1\).
+\(\varepsilon_m^\sigma(\eta)=-1\). Only \(a^2\) enters, so \(a\) may be
+replaced by the trace of any curve \(\F_p\)-isogenous to a quadratic twist
+of \(R_{\bar t}\).
 \end{lemma}
 \begin{proof}
 Let \(L_1\) be a finite extension of \(\Q_p\) with residue field \(\F_q\),
 and \(R,R'\) elliptic curves over \(L_1\) with good reduction, isomorphic
 over \(\overline L_1\) through \(\iota\) with \(g\iota=\psi(g)\iota\). Then
-\(V_7(R)\simeq V_7(R')\otimes\psi\); both are unramified
-\cite[Theorem~1]{SerreTate}, so \(\psi\) is unramified, and
+\(V_3(R)\simeq V_3(R')\otimes\psi\); both are unramified
+\cite[Theorem~1]{SerreTate}, as \(p\ne3\), so \(\psi\) is unramified, and
 \(a_q(R)=\psi(\mathrm{Fr}_q)a_q(R')\).
 
 Choose a prime \(\mathfrak P\) of \(L\) over \(P_m\) and
@@ -561,9 +609,7 @@ and \(\mathrm{Fr}^2\) induces its Frobenius, so
 \end{proof}
 
 The trace \(a^2-2p\) is nonzero because \(2p\) is not a square, and this is
-what makes the local character at the siblings nontrivial. Only \(a^2\)
-enters, so \(a\) may be replaced by the trace of any curve
-\(\F_p\)-isogenous to a quadratic twist of \(R_{\bar t}\).
+what makes the local character at the siblings nontrivial.
 
 \subsection{The return lemma}
 
@@ -682,7 +728,7 @@ defined over \(\mathcal O\).
 \end{proof}
 
 \begin{lemma}\label{lem:return}\coverage{absent}\uses{lem:integral-model,prop:specialization,lem:transport,lem:local-h1,prop:fano-edge}\imports{fano,neron,rational-maps}
-Let \(\bar w\) be a good residue at \(p\), \(K\) a number field, \(v\) a
+Let \(\bar w\) be a good residue at a prime \(p\ne\ell\), \(K\) a number field, \(v\) a
 place with \(K_v=\Q_p\), and \(t\in K\) a \(v\)-integral parameter with
 \(t\equiv\bar w\pmod v\). Then \(t\) is admissible, \(R_t\) has good
 reduction \(R_{\bar w}\), and
@@ -713,7 +759,7 @@ extending those of the generic fibre reduce to \(f_{\pm\bar s}^\flat\).
 \emph{Specialization.} Apply Proposition~\ref{prop:specialization} over
 \(\mathcal O\), with the surfaces \(\mathcal S_{\pm s}\), the morphisms
 \(f_{\pm s}^\flat\) and \([-1]\circ f_{\pm s}^\flat\), and coefficients
-\(\pm\tfrac12\in\Z_{(7)}\); the residue characteristic \(p\) is not \(7\).
+\(\pm\tfrac12\in\Z_{(\ell)}\); the residue characteristic \(p\) is not \(\ell\).
 The generic cycle is \(\tfrac12(Z_s+Z_{-s})\), which is the base change of
 \(X_t\) to \(L'\), as the marking algebra splits over \(L'\); the special
 cycle is \(\tfrac12(\bar Z_{\bar s}+\bar Z_{-\bar s})\), the base change of

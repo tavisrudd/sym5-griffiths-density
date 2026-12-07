@@ -32,6 +32,15 @@
       "lem:transport"
     ]
   },
+  "lem:T-at-ell": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "6853d0d8059a891aa85c64a10224e0d32da32d590f1c07f031b89235f3fc0fcd",
+    "uses": []
+  },
   "lem:aj": {
     "coverage": "absent",
     "declarations": [],
@@ -230,7 +239,7 @@
       "continuous-class"
     ],
     "kind": "lemma",
-    "statement_sha256": "1cc4f31c9881584053a81b73e01dca40794efdcdaac68b636cc248f72a8d383c",
+    "statement_sha256": "8c607f66a833a87aaaf24a2114072e75febfa31025e19bda6e57ebe71a374a41",
     "uses": []
   },
   "lem:fano-signs": {
@@ -274,9 +283,19 @@
       "nos"
     ],
     "kind": "lemma",
-    "statement_sha256": "e4c2926bc24279e97a7874ca9c80f748e695e2eaa903946f9ba4605a8ee3ea90",
+    "statement_sha256": "e008010f48aef4b1fac19b2ac82c998a4c16d5e79b59773c09337df81ceedcc5",
+    "uses": []
+  },
+  "lem:frobenius-return": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "12760e8465d2223d9effd06f82c7713cb519cdcf4d79c642ced55486519ab059",
     "uses": [
-      "cor:loc23"
+      "lem:return",
+      "lem:frobenius-criterion"
     ]
   },
   "lem:integral-amplification": {
@@ -350,7 +369,7 @@
       "nos"
     ],
     "kind": "lemma",
-    "statement_sha256": "17e15fdd776fa734bc28da93c51d619bdac11e4f7e8e12a7b957ccc4b5fd1c35",
+    "statement_sha256": "ee4aa3779601ca70fb3681a5db22ef23e81493a00575e323f9c3006c4060e032",
     "uses": []
   },
   "lem:local-tower": {
@@ -404,7 +423,7 @@
       "rational-maps"
     ],
     "kind": "lemma",
-    "statement_sha256": "082b8f48bca7da714f612f68ef5efc9ab4e64a9f826f5e57eaab1580fbf185ff",
+    "statement_sha256": "c3e149058362a4cda89c97f29ec141967615ae2f2dc6530e224b71f5038ddcd7",
     "uses": [
       "lem:integral-model",
       "prop:specialization",
@@ -421,11 +440,22 @@
       "nos"
     ],
     "kind": "lemma",
-    "statement_sha256": "5bdac018961b2b8390ba2414d78e4e788e43c7b80c64f3e3f26fe6e40172d294",
+    "statement_sha256": "788b3f56e722788c6d6dfdcbdf9481dd0d7eb085e3edb2964ba1f1e6c66c9268",
     "uses": [
       "lem:regular",
       "prop:tower-at-p"
     ]
+  },
+  "lem:seven-split": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "coefficient"
+    ],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "76f3f5669797c08b4ba092f388e4d970cae7f1074761122195536660e0ed094d",
+    "uses": []
   },
   "lem:sieve": {
     "coverage": "absent",
@@ -444,7 +474,7 @@
       "seesaw"
     ],
     "kind": "lemma",
-    "statement_sha256": "7d72c5ef5342cd75974832105dfacb9cd09e48f8552956b75f69be63baa959eb",
+    "statement_sha256": "55c4117cb95ced0fb8ca9c2b5a9763f19b37ddefee5fbff95dc51e28543a57bd",
     "uses": []
   },
   "lem:spread": {
@@ -481,7 +511,7 @@
     "evidence": [],
     "imports": [],
     "kind": "lemma",
-    "statement_sha256": "17b58dab47395a77aa8863fe56396d631509d9aafc64836f401841429d9de040",
+    "statement_sha256": "aea39c010a1633ca887f6f0af10b4f5887b6214ebfcd16afca8c1536d447b002",
     "uses": []
   },
   "lem:transport": {
@@ -492,7 +522,7 @@
       "cycleclass"
     ],
     "kind": "lemma",
-    "statement_sha256": "b16b7e4b525a920b4a18c31935853a4b01cfcac6488d428bf92fb642fd70cab3",
+    "statement_sha256": "d6a5a99a1bccd5a04dedc086223a5a90ab84364e0304ec7153366ad02aa0e5f6",
     "uses": []
   },
   "prop:653": {
@@ -585,6 +615,7 @@
     "statement_sha256": "1a44aa8b5a47f1a1142c986bdadc764aedca1c9e22c677ab5596ab29e41996d5",
     "uses": [
       "lem:frobenius-criterion",
+      "lem:frobenius-return",
       "lem:spread",
       "lem:local-tower",
       "prop:tower-at-p",
@@ -619,6 +650,9 @@
     "statement_sha256": "bc93a711e8c53c8868620fdf105c494521d203020ea099ed5b406189f017d2fc",
     "uses": [
       "lem:frobenius-criterion",
+      "lem:frobenius-return",
+      "lem:seven-split",
+      "lem:T-at-ell",
       "lem:spread-lift",
       "lem:local-tower",
       "prop:tower-at-p",
@@ -638,7 +672,7 @@
       "nos"
     ],
     "kind": "proposition",
-    "statement_sha256": "06e77f8bba919a17e3525a8206cd7dc82aa622a2f018150e800a22016443ad53",
+    "statement_sha256": "ef71fc48813bca5a66738dd3eea2d4a8cc8db6ec9073eea0778865727e5e770b",
     "uses": [
       "lem:moduli"
     ]
@@ -652,7 +686,7 @@
       "cycleclass"
     ],
     "kind": "proposition",
-    "statement_sha256": "8d2accf5470becf6066307f6b04dd0b29f581eef09e2838c47b614ae65409a1e",
+    "statement_sha256": "17f3299a179b8ab009ae8f75266b411a429026518f999d66a4fef1f28b671ef8",
     "uses": [
       "lem:fano-projector"
     ]
@@ -710,7 +744,7 @@
     "evidence": [],
     "imports": [],
     "kind": "theorem",
-    "statement_sha256": "999c896de080025b5c705869835cff631f849858f0308496a66f28a426343a93",
+    "statement_sha256": "bb1d99c9b606321230cd15478008de6a527033224b1b26145ff922d7ed6f6e63",
     "uses": [
       "lem:return",
       "prop:tower-at-p",
