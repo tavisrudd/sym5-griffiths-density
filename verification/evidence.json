@@ -13,6 +13,14 @@
     ],
     "role": "Finite statements of Proposition cert-computation at p = 23, l = 7, s = ±3: Groebner-basis smoothness of the two cubics (smoothness.py); the cubic Phi_s, its discriminant and constant term, and the number of F_23-lines in the incidence open (certificate.py); rank 45 of I_0, dim L = 3, rank 2 of the forms m_{g,i} and membership of D in their span over F_7 (certificate.py); every hF-fixed line by exhaustive search over the F_23-form of the twist, the sums of the edge maps over them with the route used for each value and the agreement of all defined direct routes (run.py, certificate.py); consistency of the 300 equations m_{g,i}(l) = b_{g,i} and N_s = 5 (certificate.py). Does not certify Lemmas cert-edge to cert-value, which turn these numbers into the nonvanishing of the class."
   },
+  "crosscheck23": {
+    "checksum_manifest": "verification/cross-check-23/SHA256SUMS",
+    "commands": [
+      "bash verification/replay.sh",
+      "bash verification/replay.sh --detector"
+    ],
+    "role": "Second implementations of the remaining finite statements of Proposition cert-computation, sharing no code with detector-23: smoothness of the two reduced cubics by Singular standard bases (smoothness.sing, with the Segre cubic as a singular control; run by --detector); Phi_s and its discriminant at s = 3, -3, rank 45 of I_0, dim L = 3, rank 2 of the forms m_{g,i} and membership of D, solvability of the 300 equations and N_s = 5 from the vectors of part (3) (linalg.py, standard library); and controls recording which errors solvability detects: the admissible shapes of the vectors, the single relation r1 + 3r2 + 3r3 + 3r4 = 0 equivalent to solvability on them, the variants g for g^{-1}, gh for hg, scalar 4 for 2 and zeroed vectors, and all single-entry changes."
+  },
   "detector23": {
     "checksum_manifest": "verification/detector-23/SHA256SUMS",
     "commands": [
@@ -20,18 +28,25 @@
     ],
     "role": "Corroboration, not used in any proof: the code base of Proposition cert-computation, with compare.py, recomputes from the published formulas of the cited Selmer and tower papers the value Lambda_23(cl B) = (0,6) of the Selmer paper's Proposition 3.9 at the markings s = ±3 (source w) and Lambda_23(cl A) = 0 at ±9 (source z), with negative and invariance controls."
   },
+  "fixedlines23": {
+    "checksum_manifest": "verification/fixed-lines-23/SHA256SUMS",
+    "commands": [
+      "bash verification/replay.sh"
+    ],
+    "role": "Second implementation, sharing only the defining formulas with detector-23, of Proposition cert-computation(3) and of the incidence-open counts in (1): twisted forms built from the cycle decomposition of h, every hF-fixed line found through its unique point on a fixed hyperplane of the twisted P^4(F_23) (or inside it), the recipe and the group law in independent arithmetic of F_{23^n}; reproduces the counts 375, 555, 530, 530, 588, the vectors (chi(sigma_{h,i}))_i at s = 3 and s = -3, the 370 and 412 triangle routes, and the counts 328 and 312."
+  },
   "identities": {
     "checksum_manifest": "verification/arithmetic/SHA256SUMS",
     "commands": [
       "bash verification/replay.sh"
     ],
-    "role": "Polynomial identities checked at more points than their degree: disc of Q_J, disc of (X+27)(X+3)^3-JX, discriminant of the root model, the Fricke identity, and the model identities of kappa_w and kappa_0."
+    "role": "Polynomial identities checked at more points than their degree: disc of Q_J, disc of (X+27)(X+3)^3-JX, discriminant of the root model, the Fricke identity, and the model identities of kappa_w and kappa_0 (density23.py); the family isogeny phi_t: R_t -> E_t given by Velu's formulas, with j(R_t) = J_3(t) and j(E_t) = J_1(t) (velu.py)."
   },
   "sibling": {
     "checksum_manifest": "verification/arithmetic/SHA256SUMS",
     "commands": [
       "bash verification/replay.sh"
     ],
-    "role": "Identities behind Proposition sibling-sign; the closed form checked against direct point counts over F_{p^2} for every admissible J at every prime 11 <= p <= 199 (1019 cases); the factors of the sibling sign along the cycle 9, 1, 13 at 23; at 653 the residues 468 and 642, their cycles of period 20, predecessors 204 and 590, sibling counts 427707 against the twisted count 425113 (Proposition 653); class numbers h(-83) = 3 and h(-2603) = 20; the cubic Q_J/(X-w) has no root modulo 19."
+    "role": "Identities behind Proposition sibling-sign; the closed form checked against direct point counts over F_{p^2} for every admissible J at every prime 11 <= p <= 199 (1019 cases); the factors of the sibling sign along the cycle 9, 1, 13 at 23; at 653 the residues 468 and 642, their cycles of period 20, predecessors 204 and 590, sibling counts 427707 against the twisted count 425113, and around both cycles at every residue the predecessor, trace, factors of the sibling sign, direct sibling count, condition (5), squareness and the mod-7 eigenvalue test (Proposition 653); class numbers h(-83) = 3 and h(-2603) = 20; the cubic Q_J/(X-w) has no root modulo 19."
   }
 }
