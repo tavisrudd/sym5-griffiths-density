@@ -1,5 +1,5 @@
 {
-  "content_sha256": "cde389f92b148c30f6b31d1ae60a65c348fe5b0cf1e5777ea474b8d319a829c1",
+  "content_sha256": "2c4d1bffa7e32493fdf52059892091b40518b04c048eaacefc090c02bac7c7d9",
   "excluded_path_count": 2,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
@@ -44,7 +44,7 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "cd7c9cc63d236880b82e49c380c3b946915efd18d5f76bf95bf1426b9628c6f7",
+      "sha256": "40885bdaf7d13e77eaa95e6931174887f0b2ce6445b436ab6fabcf137bc03f2b",
       "source_blob": null
     },
     {
@@ -451,6 +451,15 @@
       "role": "verification",
       "sha256": "e8bd4240620146e4f1eaeaf2d7c4d01e64dd45113af30f68716adfd6724f0d4c",
       "source_blob": "0562e79f43ecb14614bb1fb08234b8c597f7ebcd"
+    },
+    {
+      "bytes": 121,
+      "mode": "100644",
+      "path": "verification/conjugate-47/smooth47.out",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "2967e4f29f3ac7aed87b014364f401ab4027ab05ddb2381b386acb2efe0a11d6",
+      "source_blob": "7c6d1ebf0a4e087ae2805af22d776b4e9f8dad33"
     },
     {
       "bytes": 2230,
