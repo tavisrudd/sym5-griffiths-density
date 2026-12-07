@@ -137,7 +137,9 @@ field \(K\) with a place \(v\) such that \(K_v=\Q_p\), with
 any \(p\) allowed in Definition~\ref{def:certificate}, including \(p=5\),
 reaches no curve with \(j\)-invariant \(1728-3v^2\), \(v\in\Q^\times\). This
 is a statement about the method, not about the Griffiths groups of these
-curves. The identities
+curves. No certificate with \(p=5\) is exhibited, and
+Proposition~\ref{prop:sibling-sign} and Section~\ref{subsec:families}
+exclude \(p=5\). The identities
 \(J_3(x)-1728=(x^2+18x-27)^2/x\) and
 \(J_1(y)-1728=(y^2-486y-19683)^2/y^3\) (Appendix~\ref{app:evidence}) and
 \(J_3(x)=J_1(f(x))\ne1728\) on \(\mathcal T_p\) show that \(x\) and \(f(x)\)
@@ -150,7 +152,10 @@ Proposition~\ref{prop:chebotarev}, whose residue is that of
 \(w=(27/11)^2\cdot(-11)\) at a prime where \(-11\) is a square. The
 residues of the cycle of \((47,40)\) are non-squares, and
 Theorem~\ref{thm:explicit}(3) is the part of the family
-\(j=1728-3v^2\) that this certificate reaches.
+\(j=1728-3v^2\) that this certificate reaches. The certificates
+\((q,-1323\bmod q)\) obtained from it in Section~\ref{subsec:families}
+have non-square residues as well, and each reaches the family at two
+classes of \(v\) modulo \(q\) (Theorem~\ref{thm:quadratic-family}).
 \end{remark}
 
 The densities rest on the following sieve. For a finite set
@@ -219,22 +224,24 @@ and dividing by \(2X^2/\zeta(2)\) gives
 \end{proof}
 
 \section{Density one}\label{sec:chebotarev}
-Put \(T=T_{E_0}\) and \(\mathcal A=T/7T\), and let
-\(b\in H^1(\Q,\mathcal A)\) be the reduction modulo seven of \(\cl(B)\).
-The group \(G_{\Q(\mathcal A)}\) acts trivially on \(\mathcal A\), so the
+Let \(R\) be an elliptic curve over \(\Q\), put \(T=T_R\) and
+\(\mathcal A=T/7T\), and let \(b\in H^1(\Q,\mathcal A)\). The group \(G_{\Q(\mathcal A)}\) acts trivially on \(\mathcal A\), so the
 restriction of a cocycle representing \(b\) is a homomorphism on it; let
 \(\Q_b\) be the fixed field of its kernel. If \(h\) is in the kernel and
 \(g\in G_\Q\), then \(b(ghg^{-1})=b(g)+gh\,b(g^{-1})=b(g)+g\,b(g^{-1})=0\),
 so the kernel is normal in \(G_\Q\), \(\Q_b\) is a finite Galois
-extension, and \(b\) is inflated from \(\Gal(\Q_b/\Q)\).
+extension containing \(\Q(\mathcal A)\), and \(b\) is inflated from
+\(\Gal(\Q_b/\Q)\). Until Section~\ref{subsec:families}, \(R=E_0\) and
+\(b\) is the reduction modulo seven of \(\cl(B)\).
 
-\begin{lemma}\label{lem:frobenius-criterion}\coverage{absent}\uses{cor:loc23}
+\begin{lemma}\label{lem:frobenius-criterion}\coverage{absent}\uses{cor:loc23}\imports{nos}
 Let \(p\ne7\) be a prime unramified in \(\Q_b\), and \(\varphi_p\in\Gal(\Q_b/\Q)\)
 a Frobenius element at \(p\). Then \(\loc_pb\) is unramified, and
 \(\loc_pb\ne0\) if and only if
 \(b(\varphi_p)\notin(\varphi_p-1)\mathcal A\); this condition depends only
-on the conjugacy class of \(\varphi_p\). The field \(\Q_b\) is unramified
-at \(23\), and the condition holds at \(p=23\).
+on the conjugacy class of \(\varphi_p\). If \(R\) has good reduction at a
+prime \(p_0\ne7\) and \(\loc_{p_0}b\) is inflated from
+\(H^1(\F_{p_0},\mathcal A)\), then \(\Q_b\) is unramified at \(p_0\).
 \end{lemma}
 \begin{proof}
 The restriction of \(b\) to a decomposition group at \(p\) factors through
@@ -244,15 +251,22 @@ the isomorphism being evaluation at \(\varphi_p\); inflation is injective.
 For \(h\in\Gal(\Q_b/\Q)\),
 \(b(h\varphi_ph^{-1})=h\,b(\varphi_p)+(1-h\varphi_ph^{-1})b(h)\) and
 \((h\varphi_ph^{-1}-1)\mathcal A=h(\varphi_p-1)\mathcal A\), which gives the
-invariance. At \(23\), Corollary~\ref{cor:loc23} shows that
-\(\loc_{23}b\) is inflated from \(\F_{23}\), so its restriction to inertia,
-a homomorphism on a group acting trivially on \(\mathcal A\), is zero;
-inertia at \(23\) therefore lies in the kernel defining \(\Q_b\), and
-\(\loc_{23}b\ne0\) by~\eqref{eq:loc23}.
+invariance. If \(R\) has good reduction at \(p_0\ne7\), inertia at
+\(p_0\) acts trivially on \(\mathcal A\)~\cite[Theorem~1]{SerreTate}; if
+moreover \(\loc_{p_0}b\) is inflated, its restriction to inertia, a
+homomorphism on a group acting trivially on \(\mathcal A\), is zero, and
+inertia at \(p_0\) lies in the kernel defining \(\Q_b\).
 \end{proof}
 
+For \(R=E_0\) and \(b\) the reduction modulo seven of \(\cl(B)\),
+Corollary~\ref{cor:loc23} shows that \(\loc_{23}b\) is inflated from
+\(\F_{23}\); so the lemma with \(p_0=23\) shows that \(\Q_b\) is
+unramified at \(23\), and \(\loc_{23}b\ne0\) by~\eqref{eq:loc23}, so the
+condition of the lemma holds at \(p=23\).
+
 \begin{remark}\label{rem:equidistribution}
-The condition of the lemma is equidistributed. This remark is not used
+For \(R=E_0\) and \(b\) the reduction of \(\cl(B)\), the condition of the
+lemma is equidistributed. This remark is not used
 below. The image of \(G_\Q\) in
 \(\mathrm{Aut}\,E_0[7]\) is \(\mathrm{GL}_2(\F_7)\)
 \cite[Lemma~3.2]{RuddTower}, and \(\mathcal A=\Sym^5E_0[7]\otimes\det^{-2}\)
@@ -316,12 +330,14 @@ at a prime of \(k\) over \(p\) of degree one, to the two markings of
 \(w(w+27)(w-5)\), \(s-1\), \(w+3\), \(\theta\), \(\mu\),
 \(\theta^3+3\theta^2-27\theta-54\), the discriminant and the constant term
 of \(\Phi_s\) are elements of \(k\) whose reductions at the prime over
-\(23\) with \(s\equiv3\) are nonzero (Theorem~\ref{thm:cert23}(1)); so
+\(23\) with \(s\equiv3\) are nonzero, as \(9\) is a good residue
+(Theorem~\ref{thm:cert23}(1)); so
 they are nonzero and are units at all but finitely many primes. Over the
 ring \(A\) of \(S\)-integers of \(k\) for a finite set \(S\) containing
 these primes, the singular locus of the cubic is closed and proper over
 \(\operatorname{Spec}A\) and misses the generic fibre, which is smooth
-because \(w\) is admissible (Lemma~\ref{lem:return} at \(23\)); so it lies
+because \(w\) is admissible (Lemma~\ref{lem:return} at \(23\), which applies
+as \(9\) is a good residue by Theorem~\ref{thm:cert23}(1)); so it lies
 over finitely many primes. After removing them the relative Fano scheme is
 smooth and projective \cite[(3.3), (4.2)]{AltmanKleiman}. The incidence open is
 open in it: the conditions exclude the closed locus of lines meeting
@@ -353,7 +369,7 @@ elements of \(M\) fixed by \(\varphi\) are those with \(\iota_p\)-image in
 
 Condition~(1). On \(\Q(E_0[3])\supset\Q(\zeta_3)\) the element
 \(\varphi\) restricts to Frobenius at \(23\), so \(p\equiv2\pmod3\), and
-\(p\ge13\) as \(p\notin S\). Condition~(2): \(-11\) is a square modulo
+\(p\ge17\) as \(p\notin S\). Condition~(2): \(-11\) is a square modulo
 \(23\), hence modulo \(p\), and \(p\notin S_0\). Condition~(3): the
 reduction of \(\kappa\) identifies \(R_{w\bmod p}\) with \(E_0\bmod p\).
 The action of \(\mathrm{Frob}_p\) on \(E_0[2]\), \(E_0[3]\) and \(E_0[7]\)
@@ -377,7 +393,9 @@ Lemma~\ref{lem:local-tower}, \(Q_J\) has exactly two roots in \(\Q_p\), and
 \(J\bmod p\ne0,1728\). The element \(y_0\) is fixed by \(\varphi\), because
 \(\iota_{23}(y_0)\in\Q_{23}\), so \(\iota_p(y_0)\in\Q_p\); hence
 \(w\) and \(\iota_p(y_0)\) are those two roots, and the residue \(\bar u\)
-of \(\iota_p(u)\) lies in \(\mathcal T_p\) with \(f(\bar u)=w\bmod p\). By
+of \(\iota_p(u)\) lies in \(\mathcal T_p\) with \(f(\bar u)=w\bmod p\):
+it is a unit, being \(729\) divided by a unit, and \(\bar u\ne-27\), as
+\(J_3(\bar u)=J\bmod p\ne0=J_3(-27)\). By
 Proposition~\ref{prop:tower-at-p} and the injectivity of \(f\), \(\bar u\)
 is the predecessor of \(w\bmod p\), and the siblings are the two roots of
 \(\bar g_{\bar u}=\overline Q_J/(X-\bar y_0)\) outside \(\F_p\). As
@@ -446,8 +464,11 @@ Curves with complex multiplication have one of thirteen
 number \(O(X^{1/2})\) up to height \(X\), against \(\asymp X^{5/6}\) curves
 in all.
 
-For every finite \(\mathcal Q\subset\mathcal P\), inclusion and exclusion
-with Lemma~\ref{lem:sieve}(1) shows that the curves whose minimal model
+The density-one step is a finite inclusion--exclusion with the divergence
+of \(\sum_{p\in\mathcal P}1/p\); it bounds the lower density, so no
+uniform estimate for the tail over large primes is needed. For every finite
+\(\mathcal Q\subset\mathcal P\), inclusion and exclusion with
+Lemma~\ref{lem:sieve}(1) shows that the curves whose minimal model
 reduces into \(S_p\) for some \(p\in\mathcal Q\) have density
 \(1-\prod_{p\in\mathcal Q}(1-\delta_p)\), where
 \(\delta_p=(p-1)/(p^2(1-p^{-10}))\ge1/(2p)\). So the lower density of the
@@ -464,3 +485,459 @@ elliptic curve over a number field with \(j\)-invariant \(j\) has the
 property, by the last assertion of Theorem~\ref{thm:certificate}, since a
 curve over \(\Q\) with this \(j\)-invariant has it.
 \end{proof}
+
+\subsection{Propagation from a rational lift, and families of curves}\label{subsec:families}
+The proof of Proposition~\ref{prop:chebotarev} uses the cycle \(B\) only
+through its class modulo seven, and the curve \(E_0\) only through its
+reduction at \(23\). A certificate \((p,\bar w)\) with a rational lift
+\(t_0\) of \(\bar w\) supplies the same data, with \(R_{t_0}\) and the
+direct cycle \(X_{t_0}\) in place of \(E_0\) and \(B\), under three
+conditions that both certificates of Section~\ref{sec:twenty-three}
+satisfy. This subsection propagates
+such a certificate, proves a density-one theorem for the curves with
+\(j=f(v)\), and applies it to the certificate \((47,40)\) and the families
+\(j=1728-dv^2\).
+
+Fix a certificate \((p,\bar w)\) with \(p\ne5\), and a \(p\)-integral
+\(t_0\in\Q\) with \(t_0\equiv\bar w\pmod p\). By Lemma~\ref{lem:return}
+with \(K=\Q\), \(t_0\) is admissible, \(R=R_{t_0}\) has good reduction
+\(R_{\bar w}\) at \(p\), and
+\(\loc_p\cl(X_{t_0})=\operatorname{inf}\cl(\bar X_{\bar w})\). Let \(a\)
+be the trace of \(R_{\bar w}\), and consider the conditions
+\begin{itemize}
+\item[\((\mathrm G0)\)] the image of \(\cl(\bar X_{\bar w})\) in
+  \(H^1(\F_p,T_{R_{\bar w}}/7T_{R_{\bar w}})\) is nonzero;
+\item[\((\mathrm G1)\)] \(a\) is odd, or \(p\equiv3\pmod4\);
+\item[\((\mathrm G2)\)] \(J_1(\bar w)\ne J_1(5)\) in \(\F_p\).
+\end{itemize}
+They depend only on \((p,\bar w)\). Condition~(4) of a certificate asks
+that \(\cl(\bar X_{\bar w})\) be nonzero in the finite group
+\(H^1(\F_p,T_{R_{\bar w}})\), and \((\mathrm G0)\) that it be nonzero
+modulo seven. By the discriminant formula~\eqref{eq:disc-model} the cubic of
+\(R_t\) has discriminant in the square class of \(t\), so
+\(\Q(\sqrt{t_0})\subset\Q(R[2])\). If the markings of \(\bar w\) are
+conjugate, Frobenius at \(p\) moves \(\sqrt{t_0}\), so it acts on the three
+points of order two by a transposition, \(R_{\bar w}(\F_p)\) has a point
+of order two, and \(a\) is even. For such certificates \((\mathrm G1)\)
+says \(p\equiv3\pmod4\), and with condition~(1), \(p\equiv11\pmod{12}\).
+
+\begin{lemma}\label{lem:spread-lift}\coverage{absent}\uses{lem:spread,lem:return}\imports{fano}
+Let \(t_0\in\Q\), and suppose that for some prime \(p\) the number \(t_0\)
+is \(p\)-integral and \(t_0\bmod p\) is a good residue. Then for all but
+finitely many primes \(q\), \(t_0\) is \(q\)-integral and \(t_0\bmod q\) is
+a good residue.
+\end{lemma}
+\begin{proof}
+Let \(k=\Q(\sqrt{t_0})\), with \(k=\Q\) if \(t_0\) is a square, let
+\(\pm s\in k\) be the square roots of \(t_0\), and let \(\mathfrak p\) be a
+prime of \(k\) over \(p\). The proof of Lemma~\ref{lem:spread} applies with
+\(t_0\), \(k\), \(\pm s\) and \(\mathfrak p\) in place of \(w\),
+\(\Q(\sqrt{-11})\), \(\pm s\) and the prime over \(23\) with
+\(s\equiv3\): the listed quantities are elements of \(k\) whose reductions
+at \(\mathfrak p\) are the corresponding quantities for the markings of
+\(t_0\bmod p\), hence nonzero; and the generic fibre is smooth and the
+incidence open meets it because \(t_0\) is admissible
+(Lemma~\ref{lem:return} at \(p\)). So for each of the two markings the
+conditions of Definition~\ref{def:good-residue} hold for its reduction at
+all but finitely many primes \(\mathfrak q\) of \(k\), whatever the
+degree of \(\mathfrak q\). Let \(q\) be a prime, unramified in \(k\), at
+which \(t_0\) is a unit and below no excluded prime. If \(q\) splits in
+\(k\), or \(k=\Q\), a prime \(\mathfrak q\) over \(q\) has residue field
+\(\F_q\), and \(\pm s\) reduce to the two rational markings of
+\(t_0\bmod q\). If \(q\) is inert, the residue field of \(\mathfrak q\) is
+\(\F_{q^2}=\F_q(\bar s)\), and \(\pm s\) reduce to the two conjugate
+markings. In both cases the conditions at \(\mathfrak q\) are those of
+Definition~\ref{def:good-residue} for \(t_0\bmod q\).
+\end{proof}
+
+For \(t_0=w\) the lemma removes the restriction in Lemma~\ref{lem:spread}
+to primes at which \(-11\) is a square. In
+Proposition~\ref{prop:chebotarev} that restriction costs nothing: the cubic
+of \(E_0\) has discriminant \(-2^4\cdot11^3\)
+(Appendix~\ref{app:evidence}), so \(\Q(\sqrt{-11})\subset\Q(E_0[2])\), and
+its Frobenius \(\varphi\) fixes \(\sqrt{-11}\).
+
+\begin{setup}\label{setup:propagation}
+Let \((p,\bar w)\) be a certificate with \(p\ne5\) satisfying
+\((\mathrm G2)\), \(t_0\in\Q\) a \(p\)-integral lift of \(\bar w\), and
+\(R=R_{t_0}\), with trace \(a\) at \(p\).
+\begin{enumerate}
+\item Fix an embedding \(\iota_p:\overline\Q\to\overline\Q_p\). The curve
+  \(E_{t_0}\) is \(3\)-isogenous to \(R\) over \(\Q\), so it has good
+  reduction at \(p\) with trace \(a\), which satisfies \((\mathrm T)\) by
+  condition~(3). Put \(J=J_1(t_0)=j(E_{t_0})\). By
+  Lemma~\ref{lem:local-tower}, \(J\bmod p\notin\{0,1728\}\) and \(Q_J\)
+  has exactly two roots in \(\Q_p\). One is \(t_0\); let
+  \(y_0\in\overline\Q\) be the other. Their residues are the two roots
+  \(\bar w\) and \(729/\bar u\) of \(\overline Q_J\) in \(\F_p\), where
+  \(\bar u\) is the predecessor of \(\bar w\).
+\item Fix a prime \(\ell'\ne p\) not dividing \(a\); if \(a\) is odd,
+  \(\ell'=2\) is allowed. Let \(b\in H^1(\Q,T_R/7T_R)\) be the reduction
+  modulo seven of \(\cl(X_{t_0})\), and put
+  \[
+   M'=\Q\bigl(\sqrt{5J(J-J_1(5))}\bigr)\cdot\widetilde{\Q},\qquad
+   M=\Q_b\cdot\Q(R[2])\cdot\Q(R[3])\cdot\Q(R[7])\cdot\Q(R[\ell'])\cdot\Q(\sqrt{-1})\cdot M',
+  \]
+  where \(\widetilde\Q\) is the normal closure of
+  \(\Q\bigl(y_0,\sqrt{\delta(t_0)\delta(y_0)}\bigr)\). The factor
+  \(\Q(R[7])\) is contained in \(\Q_b\), which contains
+  \(\Q(T_R/7T_R)\), as an element of \(\mathrm{GL}_2(\F_7)\) acting trivially
+  on \(\Sym^5\otimes\det^{-2}\) is \(1\): its eigenvalues \(\alpha,\beta\)
+  are among the eigenvalues \(\alpha^{3-i}\beta^{i-2}\), \(0\le i\le5\), on
+  that space, and a nontrivial unipotent element acts nontrivially on
+  \(\Sym^5\), as \(5<7\). It is listed for readability.
+\item Let \(\varphi\in\Gal(M/\Q)\) be the Frobenius at the prime induced
+  by \(\iota_p\), and \(C_\varphi\) its conjugacy class.
+\item Let \(S\) be the union of the primes \(2,3,5,7,\ell'\), the primes
+  dividing the numerator or the denominator of
+  \(t_0(t_0+27)(t_0-5)(t_0+3)\), the primes dividing the numerator of
+  \(J-J_1(5)\), the primes ramified in \(M\), and the finite set of primes
+  \(q\) at which \(t_0\bmod q\) is not a good residue
+  (Lemma~\ref{lem:spread-lift}).
+\end{enumerate}
+\end{setup}
+
+The field \(M\) is finite and Galois over \(\Q\), and it is unramified at
+\(p\): for \(\Q_b\) by Lemma~\ref{lem:frobenius-criterion}, since
+\(\loc_pb\) is the reduction of \(\operatorname{inf}\cl(\bar X_{\bar w})\);
+for the division fields by good reduction, as
+\(p\notin\{2,3,7,\ell'\}\); for \(\Q(\sqrt{-1})\) as \(p\) is odd; and for
+\(M'\) as for the field \(M\) of Proposition~\ref{prop:chebotarev}: \(Q_J\)
+is monic with \(p\)-integral coefficients and unit
+discriminant~\eqref{eq:disc-quartic}, \(5J(J-J_1(5))\) is a \(p\)-adic unit
+by \((\mathrm G2)\), and \(\delta\) is defined and has nonzero residue at
+the four roots of \(\overline Q_J\) (proof of
+Proposition~\ref{prop:sibling-sign}), so every conjugate of
+\(\delta(t_0)\delta(y_0)\) is a unit at the primes above \(p\). The field
+\(M\), and with it the set of primes of
+Proposition~\ref{prop:propagation} below, depends on the choice of
+\(\ell'\) but not on that of \(\iota_p\), which changes \(\varphi\) only
+within \(C_\varphi\).
+
+\begin{proposition}\label{prop:propagation}\coverage{absent}\uses{lem:frobenius-criterion,lem:spread-lift,lem:local-tower,prop:tower-at-p,prop:sibling-sign,lem:return}\imports{chebotarev,nos}
+Let \((p,\bar w)\) be a certificate with \(p\ne5\) satisfying
+\((\mathrm G0)\), \((\mathrm G1)\) and \((\mathrm G2)\), and \(t_0\in\Q\) a
+\(p\)-integral lift of \(\bar w\), with \(M\), \(\varphi\) and \(S\) as
+in Setup~\ref{setup:propagation}. For every prime \(q\notin S\) whose Frobenius class in
+\(\Gal(M/\Q)\) is \(C_\varphi\), the pair \((q,t_0\bmod q)\) is a
+certificate, whose markings are rational if and only if those of \(\bar w\)
+are. The set \(\mathcal P_{t_0}\) of these primes contains \(p\) and has
+natural density \(|C_\varphi|/[M:\Q]>0\).
+\end{proposition}
+\begin{proof}
+The prime \(p\) is not in \(S\): it is not \(2,3,5,7\) or \(\ell'\);
+\(t_0\bmod p=\bar w\) is a good residue, so
+\(\bar w(\bar w+27)(\bar w-5)(\bar w+3)\ne0\); \(p\) does not divide the
+numerator of \(J-J_1(5)\) by \((\mathrm G2)\); and \(M\) is unramified at
+\(p\). Let \(q\notin S\) have Frobenius class \(C_\varphi\). Choose a prime
+\(\mathfrak P\) of \(M\) over \(q\) with Frobenius \(\varphi\), and an
+embedding \(\iota_q:\overline\Q\to\overline\Q_q\) inducing it. Since \(M\)
+is unramified at \(q\) and at \(p\), the elements of \(M\) fixed by
+\(\varphi\) are those with \(\iota_q\)-image in \(\Q_q\), and also those
+with \(\iota_p\)-image in \(\Q_p\). Put \(\bar t=t_0\bmod q\).
+
+Conditions~(1) and~(2). On \(\Q(\zeta_3)\subset\Q(R[3])\) the element
+\(\varphi\) acts as Frobenius at \(p\), nontrivially, so
+\(q\equiv2\pmod3\), and \(q\ge11\) as \(q\notin S\). As \(q\notin S\),
+\(\bar t\) is a good residue. As \(\sqrt{t_0}\in\Q(R[2])\subset M\),
+\(\bar t\) is a square modulo \(q\) exactly when \(\varphi\) fixes
+\(\sqrt{t_0}\), that is, exactly when \(\bar w\) is a square modulo \(p\).
+
+Condition~(3). As \(q\nmid6\) and \(\bar t(\bar t+27)(\bar t-5)\ne0\),
+\(R\) has good reduction \(R_{\bar t}\) at \(q\) by the discriminant
+formula~\eqref{eq:disc-model};
+let \(a_q\) be its trace. Frobenius at \(q\) on \(R[\ell]\), for
+\(\ell=2,3,\ell'\), is conjugate to Frobenius at \(p\). So
+\(a_q\equiv a\) modulo \(3\) and modulo \(\ell'\), whence \(3\mid a_q\)
+and \(a_q\ne0\). If \(a\) is odd, \(R_{\bar w}(\F_p)\) has odd order
+\(p+1-a\), so Frobenius at \(p\) fixes no point of order two; nor does
+Frobenius at \(q\), and \(a_q\) is odd. If \(p\equiv3\pmod4\), then
+\(\varphi\) is nontrivial on \(\Q(\sqrt{-1})\), and \(q\equiv3\pmod4\). By
+\((\mathrm G1)\) one of the two cases occurs, and in either \((\mathrm T)\)
+holds for \(a_q\) (Section~\ref{subsec:towers}).
+
+Condition~(4). By \((\mathrm G0)\), \(\loc_pb\), the reduction modulo
+seven of \(\operatorname{inf}\cl(\bar X_{\bar w})\), is the inflation of a
+nonzero class, hence nonzero. Lemma~\ref{lem:frobenius-criterion} at \(p\)
+and at \(q\), whose Frobenius classes in \(\Gal(\Q_b/\Q)\) agree, gives
+\(\loc_qb\ne0\), so \(\loc_q\cl(X_{t_0})\ne0\). Lemma~\ref{lem:return} at
+\(q\) gives \(\loc_q\cl(X_{t_0})=\operatorname{inf}\cl(\bar X_{\bar t})\),
+so \(\cl(\bar X_{\bar t})\ne0\).
+
+Condition~(5). The curve \(E_{t_0}\) has good reduction at \(q\) with
+trace \(a_q\). By Lemma~\ref{lem:local-tower}, \(Q_J\) has exactly two
+roots in \(\Q_q\), and \(J\bmod q\ne0,1728\). One is \(t_0\). The element
+\(y_0\) is fixed by \(\varphi\), because \(\iota_p(y_0)\in\Q_p\), so
+\(\iota_q(y_0)\in\Q_q\), and it is the other root, as \(y_0\ne t_0\). Let
+\(\bar y_0\) be its residue and \(\bar u_q=729/\bar y_0\). By the Fricke
+identity, \(J_3(\bar u_q)=J\bmod q\), so the two roots of
+\(\overline Q_{J_3(\bar u_q)}\) in \(\F_q\) are \(729/\bar u_q\) and
+\(\bar t\); as \(\bar u_q\ne0\) and \(J_3(\bar u_q)\ne0=J_3(-27)\), it
+follows that \(\bar u_q\in\mathcal T_q\) and \(f(\bar u_q)=\bar t\).
+By Proposition~\ref{prop:tower-at-p}, applied to \(\bar t\), and the
+injectivity of \(f\), \(\bar u_q\) is the predecessor of \(\bar t\), and
+the siblings are the two roots of \(\overline Q_J/(X-\bar y_0)\) outside
+\(\F_q\). As \(q\notin S\), \(J\not\equiv J_1(5)\pmod q\), and
+Proposition~\ref{prop:sibling-sign}, applied to the reduction of
+\(E_{t_0}\) with \(\{x_1,x_2\}=\{\bar t,\bar y_0\}\), gives the sibling
+trace \(\varsigma_q(a_q^2-2q)\) with
+\[
+ \varsigma_q=\Bigl(\frac{5J(J-J_1(5))}{q}\Bigr)
+ \Bigl(\frac{\delta(\bar t)\delta(\bar y_0)}{q}\Bigr).
+\]
+As in the proof of Proposition~\ref{prop:chebotarev}, the first factor is
+\(1\) exactly when \(\varphi\) fixes \(\sqrt{5J(J-J_1(5))}\), and the
+second exactly when \(\varphi\) fixes \(\sqrt{\delta(t_0)\delta(y_0)}\).
+The same holds at \(p\) with the same \(\varphi\), where condition~(5) of
+the certificate \((p,\bar w)\), \((\mathrm G2)\) and
+Proposition~\ref{prop:sibling-sign} give \(\varsigma_p=-1\). So
+\(\varsigma_q=-1\), which is condition~(5), as \(a_q^2\ne2q\).
+
+The density statement is Chebotarev's theorem
+\cite[\S2.1, Th\'eor\`eme~1]{SerreChebotarev}, since \(S\) is finite.
+\end{proof}
+
+Both certificates of Section~\ref{sec:twenty-three} satisfy
+\((\mathrm G0)\)--\((\mathrm G2)\): \((\mathrm G0)\) is
+Theorems~\ref{thm:cert23}(2) and~\ref{thm:cert47}(2); the trace \(3\) at
+\(23\) is odd, and \(47\equiv3\pmod4\); and \(J_1(9)\equiv15\),
+\(J_1(5)\equiv14\pmod{23}\), \(J_1(40)\equiv12\),
+\(J_1(5)\equiv24\pmod{47}\) (Appendix~\ref{app:evidence}). For \((23,9)\)
+and \(t_0=w\), the argument is that of Proposition~\ref{prop:chebotarev},
+written there with \(E_0\) and \(B\) in place of \(R_w\) and \(X_w\).
+Condition \((\mathrm G1)\) excludes the certificates with
+\(p\equiv1\pmod4\) and even trace, among them all those with conjugate
+markings and \(p\equiv5\pmod{12}\): for them the clause of \((\mathrm T)\)
+on \(j=1728\) is carried by none of the fields used here.
+
+\begin{theorem}\label{thm:per-prime-lift}\coverage{absent}\uses{prop:propagation,thm:per-prime,thm:certificate,lem:local-tower}
+Let \((p,\bar w)\) and \(t_0\) be as in Proposition~\ref{prop:propagation},
+and \(q\in\mathcal P_{t_0}\). Let \(F\) be a number field, \(v\) a place
+with \(F_v=\Q_q\), and \(E\) an elliptic curve over \(F\) without complex
+multiplication with \(j(E)\) \(v\)-integral and
+\(j(E)\equiv J_3(t_0)\pmod v\). Then \(\Pi\Griff^3(E^5_{\overline\Q})_\Q\)
+and \(\Pi\Griff^3(E^5_\C)_\Q\) are infinite-dimensional.
+\end{theorem}
+\begin{proof}
+This is the proof of Theorem~\ref{thm:per-prime}, with the certificate
+\((q,t_0\bmod q)\) of Proposition~\ref{prop:propagation} and \(J_3(t_0)\)
+in place of \((p,w\bmod p)\) and \(j(E_0)\). The residue of \(J_3(t_0)\)
+is not \(0\) or \(1728\) by Lemma~\ref{lem:local-tower}, applied to
+\(R_{t_0}\) over \(\Q_q\), whose reduction has trace satisfying
+\((\mathrm T)\) by condition~(3); and \(t_0\bmod q\ne5\), as it is a good
+residue.
+\end{proof}
+
+A one-parameter family \(j=f(v)\) is reached through a propagated
+certificate as soon as \(f(v)=J_3(t_0)\) has a solution at \(p\). We order
+\(v\in\Q\) by height, as in Lemma~\ref{lem:sieve}(2).
+
+\begin{theorem}\label{thm:relative}\coverage{absent}\uses{prop:propagation,thm:per-prime-lift,lem:sieve}\imports{chebotarev}
+Let \((p,\bar w)\), \(t_0\), \(M\), \(\varphi\) and \(\mathcal P_{t_0}\) be
+as in Proposition~\ref{prop:propagation}, and \(j_0=J_3(t_0)\). Let
+\(f\in\Q(v)\), and write \(f-j_0=g/h\) with \(g,h\in\Z[v]\) coprime in
+\(\Q[v]\) and \(g\) nonconstant. Let \(\Omega\) be the splitting field of
+\(g\), and suppose that
+\begin{itemize}
+\item[\((\mathrm{Gal})\)] some \(\sigma\in\Gal(M\Omega/\Q)\) with
+  \(\sigma|_M\in C_\varphi\) fixes a root of \(g\).
+\end{itemize}
+Then the set of \(v\in\Q\), not poles of \(f\), such that every elliptic
+curve \(E\) over a number field with \(j(E)=f(v)\) and without complex
+multiplication has \(\Pi\Griff^3(E^5_{\overline\Q})_\Q\) and
+\(\Pi\Griff^3(E^5_\C)_\Q\) infinite-dimensional has natural density one in
+\(\Q\), ordered by height.
+\end{theorem}
+
+The condition \((\mathrm{Gal})\) is implied by a local one.
+
+\begin{lemma}\label{lem:loc-gal}\coverage{absent}
+In Theorem~\ref{thm:relative}, \((\mathrm{Gal})\) holds if
+\begin{itemize}
+\item[\((\mathrm{Loc})\)] \(g\) has a root \(\alpha\in\overline\Q\) with
+  \(\iota_p(\alpha)\in\Q_p\).
+\end{itemize}
+\end{lemma}
+\begin{proof}
+Let \(D\subset\Gal(M\Omega/\Q)\) be the decomposition group of the prime
+induced by \(\iota_p\). Restriction maps \(D\) onto the decomposition group
+of the prime of \(M\) induced by \(\iota_p\), which is generated by
+\(\varphi\) as \(M\) is unramified at \(p\); choose \(\sigma\in D\) with
+\(\sigma|_M=\varphi\). Every element of \(D\) fixes each \(x\in M\Omega\)
+with \(\iota_p(x)\in\Q_p\), in particular \(\alpha\).
+\end{proof}
+
+No condition on the ramification of \(\Omega\) at \(p\) is needed.
+
+The hypothesis that \(g\) is nonconstant costs nothing when \(f\) is
+nonconstant. If \(g\) is a nonzero constant \(c\), then \(h\) is
+nonconstant, and \(f(1/v)-j_0=c\,v^{\deg h}/\hat h(v)\) with
+\(\hat h(v)=v^{\deg h}h(1/v)\) and \(\hat h(0)\ne0\); the numerator
+\(c\,v^{\deg h}\) is nonconstant with the root \(0\in\Q_p\), so
+\((\mathrm{Loc})\) holds for \(f(1/v)\). As \(v\mapsto1/v\) is a bijection of
+\(\Q^\times\) preserving height, the theorem for \(f(1/v)\) gives the
+conclusion for \(f\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:relative}]
+Let \(S_f\) be the union of the set \(S\) of
+Proposition~\ref{prop:propagation}, the primes ramified in \(M\Omega\), and
+the primes dividing the leading coefficient of \(g\) or the resultant of
+\(g\) and \(h\), which is nonzero as \(g\) and \(h\) are coprime. By
+Chebotarev's theorem \cite[\S2.1, Th\'eor\`eme~1]{SerreChebotarev} the
+primes \(q\notin S_f\) whose Frobenius class in \(\Gal(M\Omega/\Q)\) is
+that of \(\sigma\) have positive natural density; their Frobenius class in
+\(\Gal(M/\Q)\) is \(C_\varphi\), so they lie in \(\mathcal P_{t_0}\). For
+such \(q\), choose a prime of \(M\Omega\) over \(q\) with Frobenius
+\(\sigma\) and an embedding \(\iota_q\) inducing it. For a root
+\(\alpha'\) of \(g\) fixed by \(\sigma\), \(\iota_q(\alpha')\in\Q_q\), and
+it is integral, as \(q\) does not divide the leading coefficient of \(g\).
+Its residue \(r_q\) satisfies \(\bar g(r_q)=0\), and \(\bar h(r_q)\ne0\) as
+\(q\) does not divide the resultant. If \(v\in\Q\) is \(q\)-integral with
+\(v\equiv r_q\pmod q\), then \(h(v)\) is a \(q\)-adic unit, and
+\(f(v)=j_0+g(v)/h(v)\) is \(q\)-integral and congruent to \(j_0\) modulo
+\(q\). So a curve over \(\Q\) with \(j\)-invariant \(f(v)\) and without
+complex multiplication has the property by
+Theorem~\ref{thm:per-prime-lift}, and so does every elliptic curve over a
+number field with this \(j\)-invariant, by the last assertion of
+Theorem~\ref{thm:certificate}.
+
+The density-one step is a finite inclusion--exclusion together with the
+divergence of \(\sum1/q\) over a set of primes of positive density, which
+gives a lower density. For a finite set \(\mathcal Q\) of primes as above,
+Lemma~\ref{lem:sieve}(2), applied to \(v\), shows that the \(v\) that are
+\(q\)-integral with \(v\equiv r_q\pmod q\) for all \(q\in\mathcal Q\) have
+density \(\prod_{q\in\mathcal Q}1/(q+1)\), and by inclusion and exclusion
+those with this property for some \(q\in\mathcal Q\) have density
+\(1-\prod_{q\in\mathcal Q}(1-1/(q+1))\ge1-\exp(-\sum_{q\in\mathcal Q}1/(q+1))\).
+These primes have positive natural density, so by partial summation, as in
+the proof of Theorem~\ref{thm:density-one}, the sum of \(1/(q+1)\) over them
+diverges, and the lower density of the set of the theorem is one.
+\end{proof}
+
+The next lemma gives a residue-level form of \((\mathrm{Loc})\) that does
+not depend on the lift.
+
+\begin{lemma}\label{lem:lift-criterion}\coverage{absent}\uses{thm:relative,lem:loc-gal}
+Let \((p,\bar w)\) be as in Proposition~\ref{prop:propagation}, and
+\(f=G/H\) with \(G,H\in\Z[v]\) and \(H\not\equiv0\pmod p\). Suppose that
+\(\bar G-J_3(\bar w)\bar H\in\F_p[v]\) has a simple root \(\bar v\) with
+\(\bar H(\bar v)\ne0\). Then for every \(p\)-integral lift \(t_0\in\Q\) of
+\(\bar w\), the numerator \(g\) of \(f-J_3(t_0)\) is nonconstant and
+satisfies \((\mathrm{Loc})\).
+\end{lemma}
+\begin{proof}
+The number \(j_0=J_3(t_0)\) is \(p\)-integral and congruent to
+\(J_3(\bar w)\), as \(\bar w\ne0\). By Hensel's lemma the simple root
+\(\bar v\) of the reduction of \(G-j_0H\in\Z_{(p)}[v]\) lifts to
+\(v\in\Z_p\) with \(G(v)=j_0H(v)\), and \(H(v)\) is a unit. Up to a
+constant, \(g\) is \(G-j_0H\) divided by its greatest common divisor with
+\(H\), which does not vanish at \(v\); so \(g(v)=0\). Also \(g\ne0\), as
+\(\bar G-J_3(\bar w)\bar H\ne0\). So \(g\) is nonconstant, and
+\(v=\iota_p(\alpha)\) for a root \(\alpha\in\overline\Q\) of \(g\).
+\end{proof}
+
+Simplicity of the root is what makes the condition independent of the
+lift; for a fixed lift, any root of \(g\) in \(\Q_p\) suffices. With the
+two certificates of Section~\ref{sec:twenty-three} this gives the
+criterion of Theorem~\ref{thm:relative-intro}, read off from \(f\) modulo
+\(23\) or \(47\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:relative-intro}]
+At \(23\), take the certificate \((23,9)\) and its \(23\)-integral lift
+\(t_0=w\); at \(47\), the certificate \((47,40)\) and its \(47\)-integral
+lift \(t_0=-1323\). Both certificates satisfy
+\((\mathrm G0)\)--\((\mathrm G2)\) (the paragraph after
+Proposition~\ref{prop:propagation}), and \(J_3(9)\equiv12\pmod{23}\),
+\(J_3(40)\equiv15\pmod{47}\) (Appendix~\ref{app:evidence}). So
+Lemma~\ref{lem:lift-criterion}, Lemma~\ref{lem:loc-gal} and
+Theorem~\ref{thm:relative} apply.
+\end{proof}
+
+The family \(j=1728-3v^2\) has a special role (Remark~\ref{rem:square-class}).
+By the identity \(J_3(t)-1728=(t^2+18t-27)^2/t\)
+(Appendix~\ref{app:evidence}), for \(t\in\Q^\times\) one has
+\((1728-J_3(t))/3=-(t^2+18t-27)^2/(3t)\), and \(t^2+18t-27\) has no rational
+root; so \((1728-J_3(t))/3\) is a rational square exactly when
+\(t\in-3\,\Q^{\times2}\), and for \(t=-3c^2\) it is the square of
+\((t^2+18t-27)/(3c)=3c^3-18c-9/c\).
+
+\begin{lemma}\label{lem:lift-47}\coverage{absent}\uses{prop:certificate-47,thm:cert47,prop:propagation}\evidence{propagation47}
+Put \(t_0=-1323=-3\cdot21^2\) and \(v_0=191832/7\). Then
+\(t_0\equiv40\pmod{47}\), \(J_3(t_0)=1728-3v_0^2\), and the certificate
+\((47,40)\) with the lift \(t_0\) satisfies \((\mathrm G0)\),
+\((\mathrm G1)\) and \((\mathrm G2)\). In
+Setup~\ref{setup:propagation} one may take \(\ell'=7\), and then \(S\) is
+the union of \(\{2,3,5,7,11,83,499,1399\}\), the primes ramified in \(M\),
+and the primes \(q\) at which \(t_0\bmod q\) is not a good residue.
+\end{lemma}
+\begin{proof}
+By the paragraph before the lemma with \(c=21\),
+\(J_3(t_0)=1728-3v_0^2\). The certificate \((47,40)\) is
+Proposition~\ref{prop:certificate-47}; \((\mathrm G0)\) is
+Theorem~\ref{thm:cert47}(2), \((\mathrm G1)\) holds as \(47\equiv3\pmod4\),
+and \((\mathrm G2)\) as \(J_1(40)\equiv12\) and \(J_1(5)\equiv24\pmod{47}\)
+(Appendix~\ref{app:evidence}). The trace \(6\) of \(R_{40}\) is prime to
+\(7\). Finally \(t_0=-3^37^2\), \(t_0+27=-2^43^4\),
+\(t_0-5=-2^4\cdot83\), \(t_0+3=-2^3\cdot3\cdot5\cdot11\), and the
+numerator of \(J_1(t_0)-J_1(5)\) is
+\(-2^{13}\cdot11^2\cdot83\cdot499\cdot1399\)
+(Appendix~\ref{app:evidence}).
+\end{proof}
+
+Here \(\Q(\sqrt{t_0})=\Q(\sqrt{-3})\) lies in both \(\Q(R_{t_0}[2])\) and
+\(\Q(R_{t_0}[3])\), so the markings of every \(t_0\bmod q\),
+\(q\in\mathcal P_{t_0}\), are conjugate, as at \(47\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:quadratic-family}]
+\emph{The local condition.} Let \((p,\bar w,t_0)\) be \((23,9,w)\) or
+\((47,40,-1323)\); both certificates satisfy
+\((\mathrm G0)\)--\((\mathrm G2)\), by the paragraph after
+Proposition~\ref{prop:propagation} and Lemma~\ref{lem:lift-47}. Put
+\(j_0=J_3(t_0)\) and \(e=t_0^2+18t_0-27\), which is nonzero as this
+quadratic has no rational root, so that \(1728-j_0=-e^2/t_0\). For
+\(f=1728-dv^2\), the numerator of \(f-j_0\) is a nonzero rational multiple
+of \(dv^2-(1728-j_0)\), nonconstant and prime to the constant denominator,
+with roots \(\pm\alpha\), \(\alpha^2=(1728-j_0)/d=(e/t_0)^2\cdot(-t_0/d)\).
+So \((\mathrm{Loc})\) holds exactly when \(-t_0d\), equivalently \(-t_0d^{-1}\),
+is a square in \(\Q_p\). At \(23\), \(t_0=w=(27/11)^2\cdot(-11)\) and
+\(-11\equiv12\equiv9^2\pmod{23}\) is a square in \(\Q_{23}\), so the
+condition is \(-d\in\Q_{23}^{\times2}\). At \(47\),
+\(-t_0=3\cdot21^2\) and \(3\equiv12^2\pmod{47}\) is a square in
+\(\Q_{47}\), so the condition is \(d\in\Q_{47}^{\times2}\). In either case
+Lemma~\ref{lem:loc-gal} and Theorem~\ref{thm:relative} give the
+density-one statement. The condition depends on \(d\) only modulo squares.
+
+\emph{The case \(d=3\) and the explicit set.} Let \(t_0\) and \(v_0\) be as
+in Lemma~\ref{lem:lift-47}, \(j_0=J_3(t_0)=1728-3v_0^2\), and
+\(\mathcal P=\mathcal P_{t_0}\) the set of
+Proposition~\ref{prop:propagation} for the certificate \((47,40)\); it
+contains \(47\) and has positive natural density. Let \(q\in\mathcal P\). As
+\(q\ne3,7\), the number \(v_0\) is \(q\)-integral, and
+\(3v_0^2=1728-j_0\) is not divisible by \(q\), since \(j_0\bmod q\ne1728\)
+(Lemma~\ref{lem:local-tower}, as in the proof of
+Theorem~\ref{thm:per-prime-lift}). So \(\pm v_0\) have two distinct
+residues modulo the odd prime \(q\), and these are the solutions of
+\(1728-3v^2\equiv j_0\pmod q\). If \(v\in\Q\) is \(q\)-integral with
+\(v\equiv\pm v_0\pmod q\), then \(1728-3v^2\) is \(q\)-integral and
+congruent to \(j_0\) modulo \(q\). Theorem~\ref{thm:per-prime-lift},
+applied to a curve over \(\Q\) with this \(j\)-invariant, and the last
+assertion of Theorem~\ref{thm:certificate} give the property for every
+elliptic curve over a number field with \(j\)-invariant \(1728-3v^2\) and
+without complex multiplication. Among the thirteen rational CM
+\(j\)-invariants \cite[Appendix~A]{SilvermanAdvanced}, those with
+\((1728-j)/3\) a rational square are \(1728\), \(0\) and \(-12288000\)
+(Appendix~\ref{app:evidence}), the values of \(1728-3v^2\) at \(v=0\),
+\(\pm24\) and \(\pm2024\).
+\end{proof}
+
+For \(d\) a unit at \(p\), Theorem~\ref{thm:relative-intro} gives the same
+conditions at the residue level: \(1728-\bar dv^2=12\) has a simple root in
+\(\F_{23}\) exactly when \(-\bar d\) is a square modulo \(23\), and
+\(1728-\bar dv^2=15\) one in \(\F_{47}\) exactly when \(\bar d\) is a square
+modulo \(47\); both criteria are also checked directly for every unit
+\(\bar d\) (Appendix~\ref{app:evidence}).
+
+At \(q=47\) the argument above uses only the residues
+\(\pm v_0\equiv\pm17\); Theorem~\ref{thm:explicit}(3) uses the whole cycle
+of \(40\), each of its six residues giving two classes of \(v\) modulo
+\(47\).

@@ -10,14 +10,16 @@ The script works from any directory. It needs Bash and Python 3.9 or later,
 uses only the Python standard library, and needs no network access or external
 checkout. It checks the SHA-256 identities in `arithmetic/SHA256SUMS`,
 `fixed-lines-23/SHA256SUMS`, `cross-check-23/SHA256SUMS`,
-`detector-23/SHA256SUMS`, `conjugate-47/SHA256SUMS` and
-`value-table/SHA256SUMS`, then regenerates the four arithmetic outputs, the
-outputs of `fixed-lines-23/enumerate.py` and `cross-check-23/linalg.py`, the
-outputs of the three standard-library programs of `conjugate-47/`, and the
-output of `value-table/value_table.py`, and compares them byte for byte. All arithmetic is
-exact; the replay takes under a minute. The programs of `detector-23/`, the
-Singular script of `cross-check-23/` and the remaining programs of
-`conjugate-47/` run only with `--detector` (see below).
+`detector-23/SHA256SUMS`, `conjugate-47/SHA256SUMS`,
+`value-table/SHA256SUMS` and `propagation-47/SHA256SUMS`, then regenerates the
+four arithmetic outputs, the outputs of `fixed-lines-23/enumerate.py` and
+`cross-check-23/linalg.py`, the outputs of the three standard-library programs
+of `conjugate-47/`, the output of `value-table/value_table.py` and the output of
+`propagation-47/propagation47.py`, and compares them byte for byte. All
+arithmetic is exact; the replay takes under a minute. The programs of
+`detector-23/`, the Singular script of `cross-check-23/`, the remaining programs
+of `conjugate-47/` and the PARI/GP script of `propagation-47/` run only with
+`--detector` (see below).
 
 ## Certificates and Scope
 
@@ -90,8 +92,9 @@ root model R_t: y² = x³ + Ax + B, it checks that the map
 given by Vélu's formulas for the subgroup {O, (x₀, ±y₀)}, carries R_t to E_t,
 as a polynomial identity in x and t (degree at most 9 in x and 18 in t,
 checked on a 13 × 40 grid of integers), and that j(R_t) = J₃(t),
-j(E_t) = J₁(t) and the discriminant formula of R_t hold (degree at most 16,
-checked at 40 integers). So φ_t is an isogeny of degree three with kernel the
+j(E_t) = J₁(t) and the discriminant formulas of R_t and of E_t,
+4A′³ + 27B′² = −2⁸3¹²(t−5)⁶t³(t+27)², hold (degree at most 16, checked at 40
+integers). So φ_t is an isogeny of degree three with kernel the
 origin and the points with x = x₀, and it pulls back dx/y to dx/y.
 
 The sibling counts at 23 agree with those of the other two programs.
@@ -118,7 +121,9 @@ evaluates the recipe with the same routes as the appendix and compares every
 defined direct route. It reproduces, at s = ±3: the counts 375, 555, 530, 530,
 588 for h = 1, h₂, h₅, h₅′, h₃; the vectors (χ(σ_{h,i}))_i of the
 Proposition on the finite computation; the use of a triangle route in 370 and
-412 pairs; and the counts 328 and 312 of lines in the incidence open. Its only
+412 pairs; and the counts 328 and 312 of lines in the incidence open. With
+`--lines` it writes the list of fixed lines with their edge values (section
+"Published Fixed-Line Data"), which `--check` also regenerates. Its only
 randomness is a generator with a fixed seed, used for spot checks of
 identities and tables; the enumeration is exhaustive and the output does not
 depend on the seed.
@@ -248,7 +253,9 @@ in `conjugate-47/`:
   P = (44, 17), Q = (10, 4), and their values under χ (χ(Q′) = c when
   36Q′ = cQ); the swap relation F(f_{i5}(L)) = −f_{g(i)g(5)}(L) at every fixed
   line (32,657 instances, no failure) and the triangle relation on two triples
-  of each orbit; outputs `fixed-47-40-<0|1>-<class>.json`.
+  of each orbit; outputs `fixed-47-40-<0|1>-<class>.json` and, with `LOUT` set,
+  the list of fixed lines with their edge values (section "Published Fixed-Line
+  Data").
 - `la.py`, `solve47.py` (standard library; `--check` compares with
   `solve47.json`): rank 45 of I₀, dim L = 3, the forms m_{g,i} for g odd span
   the dual of L at p = 47, the 300 equations are consistent, N = 1, at both
@@ -269,6 +276,64 @@ byte; it runs with `--detector` (it needs PARI/GP, Singular, NumPy and SymPy, al
 in the `detector` shell), in about four minutes of wall time, concurrently with
 the programs of `detector-23/`. The programs certify the numbers, not the
 lemmas of the appendix that turn them into the nonvanishing of the class.
+
+## Published Fixed-Line Data
+
+The vectors (χ(σ_{h,i}))_i at 23 and the traced points at 47 are sums over fixed
+lines. The lines themselves, with their five edge values, are published so that a
+checker can verify membership, fixedness and the values line by line without
+enumerating anything:
+
+| File                                         | Content                                                                                                                         | Generated and checked by                                                                                                        |
+|----------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------|
+| `fixed-lines-23/fixed-lines-data.txt.gz`     | the 2578 lines fixed by hF (h = 1, h₂, h₅, h₅′, h₃) at each marking s = 3, −3 over F₂₃, with f_{i5}(L), 0 ≤ i ≤ 4               | `enumerate.py --lines`; `enumerate.py --check` (default replay) regenerates the text and compares it with the decompressed file |
+| `conjugate-47/fixed-lines-47-40-data.txt.gz` | the 6541 lines fixed by gF (g = g₄, g₂, g₆) on S_s, s² = 40 in F_{47²} (the root of `conjcert.gp` with `NEG=0`), with f_{i5}(L) | `conjcert.gp` with `LOUT` set; `replay47.sh` (`--detector`) regenerates the text and compares it with the decompressed file     |
+
+Both are plain text, compressed with gzip (`gzip -dc` to read; about 0.44 MB and
+1.1 MB uncompressed); the replays compare the decompressed text, so the check
+does not depend on the compressor's version. Lines starting with `#` are comments.
+
+*Field elements.* A block names the field F_{p^m} = F_p[X]/(modulus), modulus
+coefficients low to high, and an element c₀ + c₁X + … + c_{m−1}X^{m−1} is the
+integer c₀ + c₁p + … + c_{m−1}p^{m−1}. At 23, m = n is the order of h and X is
+primitive; at 47, m = 2n (`field_degree`) is twice the order of g, the modulus
+is the one PARI/GP chose, and `s` is the marking in this field.
+
+*Blocks.* A line `case …` opens the block of one class representative, given in
+one-line form (images of the labels 0, …, 5; the labels are the points ∞, 0, 1, 4,
+2, 3 of P¹(F₅)). The next five lines `basis …` give vectors b₀, …, b₄ of the
+field to the sixth power (coordinates v₀, …, v₅): an F_p-basis of
+{v : Σ v_i = 0, v_{h(i)} = v_i^p}. A point y of F_p⁵ stands for Σ y_k b_k, and the
+F_p-lines of the cubic in these coordinates are exactly the lines of
+V_s = {p₃ + θg₃ = 0} fixed by hF (or gF), by Galois descent. Each further line
+of the block is one fixed line:
+
+```text
+P Q  f_05 f_15 f_25 f_35 f_45  routes
+```
+
+P and Q (comma-separated points of F_p⁵) span the line; each f_{i5} is `x,y`, a
+point of the root curve (R₉: y² = x³ + 21x + 12 over F₂₃; R₄₀: y² = x³ + 41x + 16
+over F₄₇) with coordinates in the field of the block, or `O`; `routes` has one
+letter per i. At 23: `d` is f₄₅(g⁻¹L) for the first g ∈ A₅ with g(4) = i,
+g(5) = 5 at which the recipe is defined, `n` is −f₄₅(g⁻¹L) with g(4) = 5,
+g(5) = i, and `c` is f_{ij}(L) + f_{j5}(L) for the first label j at which both
+are defined. At 47: `d` is any defined expression of either kind (all defined
+expressions agree, which the program asserts), and `c` the triangle route. At
+23 each block ends with `sigma`, the five sums in R₉(F₂₃), and `chi`, their
+values under χ (χ(Q) = c when 15Q = c·(5,14)); these are the vectors of the
+proposition on the finite computation at 23. At 47 the traces of the sums to
+F₄₇ are those of that proposition at 47 and are recorded in
+`fixed-47-40-0-<class>.json`.
+
+A checker needs the cubic, the recipe for f₄₅ and the map ρ_s of the
+appendix on the Fano cycles. With them it can verify, for every record, that
+the points lie on V_s, that the basis satisfies the descent condition (so the
+line is fixed), that the records of a block are distinct, that their number is
+the Lefschetz number of the proposition (which, with distinctness, gives
+completeness), and that the values and their sums are as listed. These files
+are outputs of the two first implementations; the second implementations
+(`detector-23/`, `conj.py`) reproduce the counts and sums, not this listing.
 
 ## Third Implementation of the Value N, and the Two Markings at 23
 
@@ -297,9 +362,63 @@ h′ = γ⁻¹hγ. The relation holds for ε = −1 and fails for ε = +1. This 
 two enumerations at 23 against each other and determines the sign of the swap
 relation from the fixed lines alone.
 
+Finally it recomputes N for both certificates under each of the eight
+combinations of three conventions an implementation could get wrong: g or g⁻¹
+in τ_g, p or p⁻¹ as the eigenvalue of Frobenius on y, and hg or gh in b_{g,i}.
+The system stays solvable in every case; N is 5 (with p) or 6 (with p⁻¹) at both
+markings at 23, and 1 or 4 at 47; the other two choices do not change it.
+Reversing the sign of D multiplies N by −1. So none of these errors turns a
+nonzero N into zero. This is a statement about these eight variants only.
+
+At 23 solvability does not see the entry r of the vector (r, r, r, 0, 0) of h₃.
+The program recomputes N with r replaced by each element of F₇: N = 1 + 3r at
+both markings, so N is nonzero for the printed r = 6 and for r = 0, and zero
+only for r = 2.
+
 Ergodis (native and Evolve) was not used: it is a solver for discrete
 optimization, relational queries and SAT, with no permutation-group or
 exterior-algebra arithmetic over F₇, which is all this program does.
+
+## The Lift of 40 and the Families j = 1728 − dv²
+
+`propagation-47/propagation47.py --check` (standard library, under a second)
+regenerates `propagation47.json` and compares it byte for byte. It supports the
+propagation of the certificate (47, 40) from the lift t₀ = −1323 = −3·21² and the
+theorem on the families j = 1728 − dv². It establishes:
+
+- the identities t(J₃(t) − 1728) = (t² + 18t − 27)², y³(J₁(y) − 1728) =
+  (y² − 486y − 19683)², and, at t = −3c², 9c²(1728 − J₃(t)) = 3(t² + 18t − 27)²,
+  as identities of integer polynomials (compared coefficient by coefficient);
+- t₀ = −1323, v₀ = 191832/7, J₃(t₀) = 1728 − 3v₀² = −2¹³3⁴5³11³/7²,
+  J₁(t₀) = −2¹³3⁴5³/7⁶, the factorizations t₀ = −3³7², t₀ + 27 = −2⁴3⁴,
+  t₀ − 5 = −2⁴·83, t₀ + 3 = −2³·3·5·11, the numerator −2¹³·11²·83·499·1399 of
+  J₁(t₀) − J₁(5), and the discriminant ±2⁴⁰3²³7²83⁶ of the model R_{t₀};
+- at 47: t₀ ≡ 40, v₀ ≡ 17, J₁(40) ≡ 12, J₁(5) ≡ 24, 1728 ≡ 36, the roots 40 and
+  46 = 729/23 of Q_{J₁(40)}, trace 6 of R₄₀ with one root of its cubic, 40 and −3
+  non-squares, 1728 − 3v² ≡ J₃(40) = 15 exactly for v ≡ 17, 30, the two factors
+  (+1, −1) of the sibling sign and the sibling count (a₄₇² = 58);
+- at 23: J₁(9) ≡ 15, J₁(5) ≡ 14, J₃(9) ≡ 12, trace 3 of R₉;
+- for every unit d modulo 23 (with w̄ = 9) and modulo 47 (with w̄ = 40), whether
+  1728 − dv² = J₃(w̄) has a simple root, and that this happens exactly when −d is
+  a square modulo 23, respectively a non-square modulo 47 (11 and 23 values of d);
+- the rational CM j-invariants of the form 1728 − 3v², v ∈ ℚ: 1728, 0 and
+  −12288000, at v = 0, ±24, ±2024 (exact integer square roots);
+- the discriminant −2⁴·11³ of the cubic of 176c2, with squarefree part −11.
+
+`propagation-47/propagation47.gp` (PARI/GP, run by `--detector`, a few seconds)
+shares no code with the Python program and recomputes the same facts with PARI's
+polynomial algebra, `factor`, `ellap`, `ellcard`, `polrootsmod` and `kronecker`,
+together with the bad primes 2, 3, 7, 83 and conductor 187491024 of R_{t₀}
+(`ellglobalred`) and the squarefree parts of the discriminants of R_{t₀} (−3) and
+of 176c2 (−11); its output must equal `propagation-47/propagation47-gp.txt`.
+
+The programs certify these finite facts only. They do not certify any
+Chebotarev class, any property of the field cut out by the reduced cycle class,
+or condition (4) of a certificate at any prime other than 47; those are proved in
+the manuscript. Ergodis (native and Evolve) was not used: it is a solver for
+discrete optimization, relational queries and SAT, and these checks are rational
+function identities, exact rational arithmetic, factorization and point counts
+over finite fields.
 
 ## Manuscript and Claim Checks
 
@@ -318,9 +437,10 @@ Artifact byte counts (the checksum manifest supplies SHA-256 identities):
 | `independent.py` | 3310 |
 | `sibling.json` | 24392 |
 | `sibling.py` | 15619 |
-| `velu.json` | 217 |
-| `velu.py` | 3870 |
-| `fixed-lines-23/enumerate.py` | 34838 |
+| `velu.json` | 247 |
+| `velu.py` | 4197 |
+| `fixed-lines-23/enumerate.py` | 38372 |
+| `fixed-lines-23/fixed-lines-data.txt.gz` | 160916 |
 | `fixed-lines-23/fixed-lines.json` | 8678 |
 | `cross-check-23/linalg.json` | 4408 |
 | `cross-check-23/linalg.py` | 21380 |
@@ -349,21 +469,26 @@ Artifact byte counts (the checksum manifest supplies SHA-256 identities):
 | `conjugate-47/conditions.gp` | 2063 |
 | `conjugate-47/conj-47-40.json` | 2863 |
 | `conjugate-47/conj.py` | 23558 |
-| `conjugate-47/conjcert.gp` | 11499 |
+| `conjugate-47/conjcert.gp` | 12844 |
 | `conjugate-47/fixed-47-40-0-014532.json` | 483 |
 | `conjugate-47/fixed-47-40-0-104523.json` | 480 |
 | `conjugate-47/fixed-47-40-0-123450.json` | 460 |
 | `conjugate-47/fixed-47-40-1-014532.json` | 483 |
 | `conjugate-47/fixed-47-40-1-104523.json` | 480 |
 | `conjugate-47/fixed-47-40-1-123450.json` | 460 |
+| `conjugate-47/fixed-lines-47-40-data.txt.gz` | 458709 |
 | `conjugate-47/la.py` | 16847 |
 | `conjugate-47/la_odd.py` | 3709 |
-| `conjugate-47/replay47.sh` | 1931 |
+| `conjugate-47/replay47.sh` | 2231 |
 | `conjugate-47/smooth47.json` | 424 |
 | `conjugate-47/smooth47.out` | 121 |
 | `conjugate-47/smooth47.py` | 2230 |
 | `conjugate-47/smooth47.sing` | 1450 |
 | `conjugate-47/solve47.json` | 4932 |
 | `conjugate-47/solve47.py` | 3081 |
-| `value-table/value-table.json` | 1572 |
-| `value-table/value_table.py` | 16587 |
+| `value-table/value-table.json` | 2555 |
+| `value-table/value_table.py` | 19132 |
+| `propagation-47/propagation47-gp.txt` | 1315 |
+| `propagation-47/propagation47.gp` | 3946 |
+| `propagation-47/propagation47.json` | 2808 |
+| `propagation-47/propagation47.py` | 10802 |
