@@ -3,17 +3,17 @@
 # them byte for byte with the tracked files, including the published list of fixed lines with
 # their edge values (fixed-lines-53-2-data.txt.gz, compared after decompression).  Writes nothing here.
 # Needs PARI/GP, Singular and Python 3 with NumPy and SymPy, e.g. from the paper root:
-#   nix develop "path:$PWD#detector" -c bash verification/conjugate-53/replay53.sh
+#   nix develop "path:$PWD/toolchain#detector" -c bash verification/conjugate-53/replay53.sh
 set -euo pipefail
 here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 cd "$here"
 export PYTHONDONTWRITEBYTECODE=1
 sha256sum --quiet -c SHA256SUMS
 for tool in gp Singular; do
-  command -v "$tool" >/dev/null || { echo "conjugate-53: $tool required (nix develop .#detector)" >&2; exit 1; }
+  command -v "$tool" >/dev/null || { echo "conjugate-53: $tool required (nix develop path:./toolchain#detector)" >&2; exit 1; }
 done
 python3 -c 'import numpy, sympy' 2>/dev/null ||
-  { echo "conjugate-53: Python with NumPy and SymPy required (nix develop .#detector)" >&2; exit 1; }
+  { echo "conjugate-53: Python with NumPy and SymPy required (nix develop path:./toolchain#detector)" >&2; exit 1; }
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 pids=()

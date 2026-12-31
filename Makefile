@@ -1,6 +1,7 @@
 SOURCE := sym5_griffiths_density
-SHELL_ENV ?= nix develop "path:$(CURDIR)\#manuscript" -c
-DETECTOR_ENV ?= nix develop "path:$(CURDIR)\#detector" -c
+# toolchain/ holds only the flake files, so Nix does not copy the paper into its store.
+SHELL_ENV ?= nix develop 'path:./toolchain\#manuscript' -c
+DETECTOR_ENV ?= nix develop 'path:./toolchain\#detector' -c
 
 .PHONY: all manuscript check release-check detector-check
 all: manuscript

@@ -244,7 +244,7 @@ under 1 GiB of memory per process:
 ```sh
 make detector-check
 # equivalently:
-nix develop "path:$PWD#detector" -c bash verification/replay.sh --detector
+nix develop "path:$PWD/toolchain#detector" -c bash verification/replay.sh --detector
 ```
 
 ## The Certificate (47, 40)
@@ -535,7 +535,7 @@ Artifact byte counts (the checksum manifest supplies SHA-256 identities):
 | `detector-23/gf.py` | 6779 |
 | `detector-23/identities.json` | 570 |
 | `detector-23/identities.py` | 2883 |
-| `detector-23/replay.sh` | 1307 |
+| `detector-23/replay.sh` | 1332 |
 | `detector-23/results.json` | 13422 |
 | `detector-23/run.py` | 16744 |
 | `detector-23/smoothness.json` | 279 |
@@ -558,7 +558,7 @@ Artifact byte counts (the checksum manifest supplies SHA-256 identities):
 | `conjugate-47/fixed-lines-47-40-data.txt.gz` | 458709 |
 | `conjugate-47/la.py` | 16847 |
 | `conjugate-47/la_odd.py` | 3709 |
-| `conjugate-47/replay47.sh` | 2231 |
+| `conjugate-47/replay47.sh` | 2271 |
 | `conjugate-47/smooth47.json` | 424 |
 | `conjugate-47/smooth47.out` | 121 |
 | `conjugate-47/smooth47.py` | 2230 |
@@ -583,7 +583,7 @@ Artifact byte counts (the checksum manifest supplies SHA-256 identities):
 | `conjugate-53/fixed-lines-53-2-data.txt.gz` | 589223 |
 | `conjugate-53/la_odd.py` | 3709 |
 | `conjugate-53/la.py` | 16847 |
-| `conjugate-53/replay53.sh` | 2078 |
+| `conjugate-53/replay53.sh` | 2118 |
 | `conjugate-53/smooth53.json` | 422 |
 | `conjugate-53/smooth53.out` | 120 |
 | `conjugate-53/smooth53.py` | 1504 |
@@ -593,6 +593,6 @@ Artifact byte counts (the checksum manifest supplies SHA-256 identities):
 | `value-table/value-table.json` | 3278 |
 | `value-table/value_table.py` | 19372 |
 | `propagation-47/propagation47-gp.txt` | 1566 |
-| `propagation-47/propagation47.gp` | 4220 |
+| `propagation-47/propagation47.gp` | 4230 |
 | `propagation-47/propagation47.json` | 3292 |
 | `propagation-47/propagation47.py` | 11108 |

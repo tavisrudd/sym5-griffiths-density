@@ -1,7 +1,7 @@
 \\ Second route, in PARI/GP, for the finite facts of propagation47.py.
 \\ Uses PARI's polynomial algebra, factor, ellglobalred, ellap, ellcard, polrootsmod
 \\ and kronecker; shares no code with propagation47.py. From the paper root:
-\\   nix develop "path:$PWD#detector" -c sh -c \
+\\   nix develop "path:$PWD/toolchain#detector" -c sh -c \
 \\     'gp -q -f verification/propagation-47/propagation47.gp </dev/null'
 \\ prints the text of propagation47-gp.txt.
 

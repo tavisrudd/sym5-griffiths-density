@@ -57,7 +57,7 @@ if [[ $detector == 1 ]]; then
   conjugate53=$!
   bash "$here/detector-23/replay.sh"
   command -v Singular >/dev/null ||
-    { echo "cross-check-23: Singular required (nix develop .#detector)" >&2; exit 1; }
+    { echo "cross-check-23: Singular required (nix develop path:./toolchain#detector)" >&2; exit 1; }
   python3 -I -B - "$here/cross-check-23" <<'PY'
 import json
 from pathlib import Path
@@ -71,7 +71,7 @@ PY
   (cd "$here/cross-check-23" && Singular -q smoothness.sing) | cmp - "$here/cross-check-23/smoothness.out"
   echo "Second smoothness check (Singular) verified: both reduced cubics smooth, Segre control singular"
   command -v gp >/dev/null ||
-    { echo "propagation-47: PARI/GP required (nix develop .#detector)" >&2; exit 1; }
+    { echo "propagation-47: PARI/GP required (nix develop path:./toolchain#detector)" >&2; exit 1; }
   gp -q -f "$here/propagation-47/propagation47.gp" </dev/null | cmp - "$here/propagation-47/propagation47-gp.txt"
   echo "Lift of 40 and family residues verified a second time (PARI/GP)"
 fi

@@ -173,7 +173,7 @@ From the paper root:
 ```sh
 make detector-check
 # equivalently:
-nix develop "path:$PWD#detector" -c bash verification/replay.sh --detector
+nix develop "path:$PWD/toolchain#detector" -c bash verification/replay.sh --detector
 ```
 
 The `detector` shell of the paper flake supplies the pinned Python 3 with
