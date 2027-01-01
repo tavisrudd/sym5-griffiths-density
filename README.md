@@ -2,7 +2,7 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24909205-blue.svg)](https://doi.org/10.5281/zenodo.24909205) · Originally published 2026-12-07 ([10.5281/zenodo.24909206](https://doi.org/10.5281/zenodo.24909206))
 
-Tavis Rudd · December 2026
+Tavis Rudd · January 2027
 
 [Manuscript (PDF)](https://tavisrudd.github.io/sym5-griffiths-density/sym5_griffiths_density.pdf) · [TeX source](sym5_griffiths_density.tex) · [Verification guide](verification/README.md) · [Visual companion (PDF)](https://tavisrudd.github.io/sym5-griffiths-density/visual_proof/guide.pdf)
 

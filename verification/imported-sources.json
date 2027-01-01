@@ -148,11 +148,35 @@
       {
         "aspect": "Hypothesis",
         "matched": "Applied at s = ±3 over C and transferred to F_23-bar by smooth proper base change; the passage to F_7 uses the computed rank 45 of I_0, not the index.",
-        "requirement": "Smooth cubic threefold over C; the index statement uses torsion-freeness of H_1 (Collino, LNM 947), used as recalled by Beauville."
+        "requirement": "Smooth cubic threefold over C; the index statement uses torsion-freeness of H_1, a theorem of Collino derived in the appendix."
       }
     ],
-    "pinpoint": "Section 3, Proposition 2; torsion-freeness of H_1 is Collino's theorem as recalled in Section 3, proof of Corollary 3",
-    "used": "For the Fano surface F of a smooth complex cubic threefold, pullback along the Albanese map, that is cup product on the exterior square of H^1(F,Z), is injective with image of index two in H^2(F,Z) (Proposition 2); only the resulting rational isomorphism is used. H_1(F,Z) is torsion-free (Collino, as recalled in the proof of Corollary 3)."
+    "pinpoint": "Section 3, Proposition 2",
+    "used": "For the Fano surface F of a smooth complex cubic threefold, pullback along the Albanese map, that is cup product on the exterior square of H^1(F,Z), is injective with image of index two in H^2(F,Z) (Proposition 2); only the resulting rational isomorphism is used."
+  },
+  "fano-hilbert-square": {
+    "citation": "VoisinCubic",
+    "conventions": [
+      {
+        "aspect": "hypothesis",
+        "requirement": "X is a smooth cubic hypersurface over the complex numbers.",
+        "matched": "Applied to the smooth complex cubic threefold that lifts the reduction. The centres have codimension two and three."
+      }
+    ],
+    "pinpoint": "Proposition 2.9",
+    "used": "For a smooth cubic threefold X with Fano surface S, the blow-up of the Hilbert square of X along the plane bundle over S is the blow-up of the bundle of lines through points of X along the universal line over S."
+  },
+  "fano-hilbert-torsion": {
+    "citation": "TotaroHilbert",
+    "conventions": [
+      {
+        "aspect": "hypothesis",
+        "requirement": "X is a complex manifold, compact or the complement of a closed subcomplex in a finite CW complex, with torsion-free integral cohomology.",
+        "matched": "A smooth complex cubic threefold is compact and has torsion-free integral cohomology."
+      }
+    ],
+    "pinpoint": "Theorem 2.2",
+    "used": "The integral cohomology of the Hilbert square of X is torsion-free when that of X is."
   },
   "hodge": {
     "citation": "RuddSelmer",

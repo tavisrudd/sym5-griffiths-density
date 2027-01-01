@@ -96,7 +96,9 @@
     "evidence": [],
     "imports": [
       "fano-albanese",
-      "fano-h2"
+      "fano-h2",
+      "fano-hilbert-square",
+      "fano-hilbert-torsion"
     ],
     "kind": "lemma",
     "statement_sha256": "53897c85908ddab0a7c1382fc7ab065b2f94ca9eff721a56cb28cabc7889c8ab",

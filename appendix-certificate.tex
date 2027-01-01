@@ -100,8 +100,9 @@ property of abelian schemes~\cite[\S1.2, Proposition~8]{BLR}; the
 Albanese variety and the class of the complex Fano
 surface~\cite[Theorem~11.19, Proposition~13.1]{ClemensGriffiths}; the
 torsion-freeness of its first homology, a theorem of
-Collino~\cite{Collino}, used in the form recalled in~\cite[\S3, proof of
-Corollary~3]{BeauvillePi1}, which is essential, as it makes the
+Collino~\cite{Collino}, derived before Lemma~\ref{lem:cert-cohomology}
+from~\cite[Proposition~2.9]{VoisinCubic}
+and~\cite[Theorem~2.2]{TotaroHilbert}, which is essential, as it makes the
 cohomology modulo seven the reduction of the integral cohomology;
 Beauville's theorem that cup product maps the exterior square of the
 integral first cohomology injectively, with image of index two, into the
@@ -273,7 +274,34 @@ Both are invariant under \(A_5\). We write the same letters for the
 elements of \(\mathbf V\) and \(\bigwedge\mathbf V\) and for the
 cohomology classes they name.
 
-\begin{lemma}\label{lem:cert-cohomology}\coverage{absent}\uses{lem:cert-edge,lem:cert-degree,prop:fano-edge,prop:cert-computation}\imports{fano-albanese,fano-h2}
+The proof of the next lemma uses Collino's theorem that the first integral
+homology of the Fano surface \(F\) of a smooth complex cubic threefold
+\(X\) is torsion-free~\cite{Collino}. It also follows from two later results. Let
+\(X^{[2]}\) be the Hilbert scheme of two points of \(X\), and let
+\(\mathbf P_X\) be the \(\mathbf P^3\)-bundle over \(X\) of pairs
+\((\ell,x)\) with \(\ell\subset\mathbf P^4\) a line through \(x\in X\).
+The pairs with \(\ell\subset X\) form a \(\mathbf P^1\)-bundle \(P\) over
+\(F\), of codimension three in \(\mathbf P_X\), and the subschemes contained
+in a line of \(X\) form a \(\mathbf P^2\)-bundle \(P_2\) over \(F\), of
+codimension two in \(X^{[2]}\). The blow-up of \(X^{[2]}\) along \(P_2\) is
+isomorphic to the blow-up of \(\mathbf P_X\) along
+\(P\)~\cite[Proposition~2.9]{VoisinCubic}. With integral coefficients, the
+formulas for the cohomology of a blow-up and of a projective bundle give
+\[
+\begin{aligned}
+ &H^k(X^{[2]})\oplus H^{k-2}(F)\oplus H^{k-4}(F)\oplus H^{k-6}(F)\\
+ &\qquad\simeq H^k(\mathbf P_X)\oplus H^{k-2}(F)\oplus H^{k-4}(F)^{\oplus2}
+   \oplus H^{k-6}(F).
+\end{aligned}
+\]
+These groups are finitely generated, so common summands cancel and
+\(H^k(X^{[2]},\Z)\simeq H^k(\mathbf P_X,\Z)\oplus H^{k-4}(F,\Z)\). As
+\(H^*(X,\Z)\) is torsion-free, so is
+\(H^*(X^{[2]},\Z)\)~\cite[Theorem~2.2]{TotaroHilbert}, and hence
+\(H^*(F,\Z)\). The torsion of \(H^2(F,\Z)\) is that of \(H_1(F,\Z)\), so
+\(H_1(F,\Z)\) is torsion-free.
+
+\begin{lemma}\label{lem:cert-cohomology}\coverage{absent}\uses{lem:cert-edge,lem:cert-degree,prop:fano-edge,prop:cert-computation}\imports{fano-albanese,fano-h2,fano-hilbert-square,fano-hilbert-torsion}
 \begin{enumerate}
 \item For \(g\in A_5\), \(g^*x_i=x_{g^{-1}(i)}-x_{g^{-1}(5)}\) with
   \(x_5=0\), and likewise for \(y\). If the markings are rational,
@@ -299,8 +327,7 @@ and proper base change for \(\mathcal S_s\), invariance of \'etale
 cohomology under extension of algebraically closed fields, and the
 comparison theorem, \(H^*(S_{\bar k},\Z_7)\) is \(H^*(S_\C,\Z)\otimes\Z_7\),
 compatibly with cup products, traces, the action of \(A_5\) and the maps
-\(f_{ij}^*\). The group \(H_1(S_\C,\Z)\) is torsion-free~\cite{Collino}
-(see~\cite[\S3, proof of Corollary~3]{BeauvillePi1}). By the universal
+\(f_{ij}^*\). The group \(H_1(S_\C,\Z)\) is torsion-free, as shown above. By the universal
 coefficient theorem the torsion of \(H^2(S_\C,\Z)\) is that of
 \(H_1(S_\C,\Z)\), and by Poincar\'e duality on the compact oriented real
 fourfold \(S_\C\), \(H^3(S_\C,\Z)\simeq H_1(S_\C,\Z)\); the groups
